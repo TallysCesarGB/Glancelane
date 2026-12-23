@@ -8,7 +8,7 @@ options:
 settings:
   SWIFT_VERSION: "5.0"
   MARKETING_VERSION: "0.1.0"
-  CURRENT_PROJECT_VERSION: "5"
+  CURRENT_PROJECT_VERSION: "8"
   CODE_SIGN_STYLE: Automatic
 
 targetTemplates:
@@ -40,6 +40,8 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         LSApplicationCategoryType: public.app-category.developer-tools
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).activity]
         CFBundleURLTypes:
           - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
             CFBundleURLSchemes: [glancelane]

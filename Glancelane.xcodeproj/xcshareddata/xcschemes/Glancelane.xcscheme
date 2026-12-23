@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "1430"
+   LastUpgradeVersion = "1600"
    version = "1.7">
    <BuildAction
       parallelizeBuildables = "YES"
       buildImplicitDependencies = "YES"
+      buildArchitectures = "Automatic"
       runPostActionsOnFailure = "NO">
       <BuildActionEntries>
          <BuildActionEntry
@@ -15,7 +16,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "9DF83EDB602E6E322E30220D"
+               BlueprintIdentifier = "7E40C82094CD9FF1AA96694B"
                BuildableName = "Glancelane.app"
                BlueprintName = "Glancelane"
                ReferencedContainer = "container:Glancelane.xcodeproj">
@@ -32,7 +33,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "9DF83EDB602E6E322E30220D"
+            BlueprintIdentifier = "7E40C82094CD9FF1AA96694B"
             BuildableName = "Glancelane.app"
             BlueprintName = "Glancelane"
             ReferencedContainer = "container:Glancelane.xcodeproj">
@@ -55,7 +56,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "9DF83EDB602E6E322E30220D"
+            BlueprintIdentifier = "7E40C82094CD9FF1AA96694B"
             BuildableName = "Glancelane.app"
             BlueprintName = "Glancelane"
             ReferencedContainer = "container:Glancelane.xcodeproj">
@@ -72,7 +73,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "9DF83EDB602E6E322E30220D"
+            BlueprintIdentifier = "7E40C82094CD9FF1AA96694B"
             BuildableName = "Glancelane.app"
             BlueprintName = "Glancelane"
             ReferencedContainer = "container:Glancelane.xcodeproj">
