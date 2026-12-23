@@ -144,19 +144,19 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
         let info = response.notification.request.content.userInfo
+        let link = (info["link"] as? String).flatMap(URL.init(string:))
+        let mrKey = info["mr"] as? String
+        let notes = info["notes"] as? Int ?? 0
         DispatchQueue.main.async {
-            Self.open(info)
+            Self.open(link, mrKey: mrKey, notes: notes)
             completionHandler()
         }
     }
 
-    private static func open(_ info: [AnyHashable: Any]) {
-        guard let link = (info["link"] as? String).flatMap(URL.init(string:)),
-              let page = DeckService.resolve(link) else { return }
+    private static func open(_ link: URL?, mrKey: String?, notes: Int) {
+        guard let link, let page = DeckService.resolve(link) else { return }
         // O cache pode ser mais antigo que o comentário que acabou de ser aberto.
-        if let key = info["mr"] as? String, let notes = info["notes"] as? Int {
-            Store.seenNotes[key] = max(notes, Store.seenNotes[key] ?? 0)
-        }
+        if let mrKey { Store.seenNotes[mrKey] = max(notes, Store.seenNotes[mrKey] ?? 0) }
         #if os(iOS)
         UIApplication.shared.open(page)
         #else
