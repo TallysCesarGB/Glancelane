@@ -16,6 +16,7 @@
 - **Issue board** with your project's own lanes. Drag cards in the app, or move them with a tap in the widget.
 - **Merge requests** grouped like GitLab's own page. Red means changes were requested, orange means a reviewer commented.
 - **Filters** by assignee, author, label and milestone, plus text search in the app.
+- **Notifications** when someone comments on your issues and merge requests, or assigns an issue to one of your accounts.
 - **Desktop panel** on the Mac: a widget-like panel that accepts dragging and scrolling.
 - **Any GitLab over HTTPS**: gitlab.com or self-managed, several accounts at once.
 
@@ -42,6 +43,7 @@ All images use the sample data that ships with the app.
 | **SwiftUI** | One set of views shared by the app, the widgets and the desktop panel |
 | **WidgetKit** | Home Screen and desktop widgets in every size |
 | **App Intents** | Buttons that act inside the widget, and per-widget options |
+| **UserNotifications and BackgroundTasks** | Alerts, and background checks on iPhone and iPad |
 | **Swift Concurrency** | `async`/`await` networking and refresh |
 | **AppKit and UIKit** | The desktop panel and the press-and-drag gesture |
 | **WatchConnectivity** | Sending accounts from the iPhone to the Watch |
@@ -76,6 +78,8 @@ The token is stored in the Keychain and sent only to that account's server.
 
 - Apple allows only buttons and toggles inside widgets, so dragging and scrolling work in the app and in the Mac panel.
 - To swipe between screens on iPhone or iPad, add three widgets of the same size, pick a different **Tela** (screen) for each in **Edit Widget**, and stack them.
+- Notifications cover issues and merge requests where you are the author or assignee, plus merge requests you review. Your own comments don't alert you. Turn them off in **Contas** (Accounts).
+- There is no push server: the app asks GitLab every 2 minutes while it is open. On the Mac it keeps checking with the window closed, until you quit it. On iPhone and iPad, the system decides when to check in the background, so alerts can take a while.
 - To show the Mac panel, turn on **Mostrar na mesa** in the app. Drag its title or edges to move it, and right-click to resize or remove it.
 - Widgets ask for new data every 30 minutes, but the system decides when. The refresh button fetches right away.
 - The board shown is the first one with lists in the project or its parent group, and only label lists appear.
@@ -85,7 +89,7 @@ The token is stored in the Keychain and sent only to that account's server.
 ## Development
 
 ```sh
-swift test          # board, filter, merge request and link rules
+swift test          # board, filter, merge request, link and notification rules
 xcodegen generate   # only after adding files or changing project.yml
 ```
 

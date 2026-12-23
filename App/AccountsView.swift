@@ -3,6 +3,8 @@ import WidgetKit
 
 struct AccountsView: View {
     @Environment(\.dismiss) private var dismiss
+    @AppStorage(Notifier.enabledKey) private var notifies = true
+    @State private var isBlocked = false
     @State private var accounts = Store.accounts
     @State private var demo = Store.demoRequested
     @State private var server = "gitlab.com"
@@ -51,6 +53,21 @@ struct AccountsView: View {
                     Text("Use o escopo api para mover issues. O token fica só no Keychain deste aparelho e, se você usar o Watch, no dele.")
                 }
                 Section {
+                    Toggle("Avisar sobre comentários e issues atribuídas", isOn: $notifies)
+                    if notifies, isBlocked {
+                        Text("As notificações do Glancelane estão bloqueadas nos ajustes do sistema.")
+                            .foregroundStyle(.red)
+                    }
+                } header: {
+                    Text("Notificações")
+                } footer: {
+                    #if os(macOS)
+                    Text("Verifica a cada 2 minutos enquanto o Glancelane estiver aberto, mesmo sem janela.")
+                    #else
+                    Text("Verifica a cada 2 minutos com o app na tela. Em segundo plano, o sistema decide quando verificar.")
+                    #endif
+                }
+                Section {
                     Toggle("Mostrar dados de exemplo", isOn: $demo)
                 } footer: {
                     Text("Útil para gravar a tela sem expor seus projetos.")
@@ -61,6 +78,8 @@ struct AccountsView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Pronto") { finish() }.disabled(isSaving) }
             }
+            .task(id: notifies) { isBlocked = await Notifier.shared.isBlocked() }
+            .onChange(of: notifies) { Task { await Notifier.shared.setEnabled(notifies) } }
             .onChange(of: demo) {
                 Store.demoRequested = demo
                 changed()
@@ -106,5 +125,6 @@ struct AccountsView: View {
         accounts = Store.accounts
         NotificationCenter.default.post(name: .deckChanged, object: nil)
         WidgetCenter.shared.reloadAllTimelines()
+        Task { await Notifier.shared.check(again: true) }
     }
 }

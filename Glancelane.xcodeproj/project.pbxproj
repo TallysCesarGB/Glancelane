@@ -3,560 +3,542 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0508C95F941B28F8D01B7B53 /* Demo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BFD45C9FDED528508ED95AC /* Demo.swift */; };
-		0B758AA5AF74D39CBEF8C00D /* DeckWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACC9A3AA15F6B311B3C835E9 /* DeckWidget.swift */; };
-		0D9C900BAE26FBEBC9FC5B1A /* DeckState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FF69954B6D699C0131F240C /* DeckState.swift */; };
-		10C5834511C5D4C3BA188CB7 /* GitLabClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D59F8E7C32059AEE3498578 /* GitLabClient.swift */; };
-		188EC6C435059406E98C0CA1 /* WatchPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = F493BA58D15F4D6798D1869D /* WatchPayload.swift */; };
-		1D2061E1AE33B11DC181A3DB /* DeckService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF63C6687E216AF1EC0C70E3 /* DeckService.swift */; };
-		1FAB92AFCAFA4E5DFD0826B3 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 228A598C178142C41B053925 /* Store.swift */; };
-		213FD36C71C8AD44863F79A6 /* MergeRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92DF31F91B1926AFD6385AC3 /* MergeRequests.swift */; };
-		2A316AC4B0F42C6C1121E664 /* DeckService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF63C6687E216AF1EC0C70E3 /* DeckService.swift */; };
-		2B1700BBC26591C8892B796F /* DeckState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FF69954B6D699C0131F240C /* DeckState.swift */; };
-		2C7FB1A6A67241B1B3A9F303 /* DeckWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACC9A3AA15F6B311B3C835E9 /* DeckWidget.swift */; };
-		2FAB8DFAF37A9AEEB69C0A04 /* Pages.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9EB3BF71B4AA4D4BBE57451 /* Pages.swift */; };
-		BB7C16CAE041300BB1DF61BD /* Filters.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBCA8040015935E729046F68 /* Filters.swift */; };
-		41B146B5568451CAD1C21783 /* SmallDeck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FBD7583B587107DC7CF4007 /* SmallDeck.swift */; };
-		33EDBD7082548DEF636FC32B /* Demo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BFD45C9FDED528508ED95AC /* Demo.swift */; };
-		3AED93FE4DF5636346D00F7A /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 228A598C178142C41B053925 /* Store.swift */; };
-		3CA9CCC5852F98F0A6AEFFDC /* GlancelaneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3498EBB04B3E79C6FB99965 /* GlancelaneApp.swift */; };
-		41AD1C690CE3EF12C81F32EA /* PhoneSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FE8D2EA6943DD7F00BAB298 /* PhoneSync.swift */; };
-		46A42E67C503617F7D01C24A /* MergeRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92DF31F91B1926AFD6385AC3 /* MergeRequests.swift */; };
-		4AE2B4643A6A1B9F3FB88A0B /* DeckIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DF71D230242751FC6E3A9A /* DeckIntent.swift */; };
-		4BB587773A3CD2A01F273166 /* SummaryWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BC19C12D6F2562FD52D18FB /* SummaryWidget.swift */; };
-		4F458044FDC90DD164348E8C /* Demo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BFD45C9FDED528508ED95AC /* Demo.swift */; };
-		4FA46D567DB123D096FC7BCF /* DeckState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FF69954B6D699C0131F240C /* DeckState.swift */; };
-		52AE8A8B6CCE8376ABE59F80 /* WatchPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = F493BA58D15F4D6798D1869D /* WatchPayload.swift */; };
-		533A77E23F5CB2E5AE80DD66 /* GitLabClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D59F8E7C32059AEE3498578 /* GitLabClient.swift */; };
-		53D426C926F6C18A7455465D /* GlancelaneWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC5E9F69D95E4C16EC6FF437 /* GlancelaneWidgets.swift */; };
-		5A9C8EF59F18A477149ED665 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF19E18CC9702647588B735 /* Components.swift */; };
-		6B8EDAEA584362102A9C403F /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF19E18CC9702647588B735 /* Components.swift */; };
-		6CC4D281E12086DCC4F26853 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AF19E18CC9702647588B735 /* Components.swift */; };
-		7C8D0D2A4D0E6AE8BA251DE6 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 228A598C178142C41B053925 /* Store.swift */; };
-		7DA20163ABDE71312B9F4C90 /* GlancelaneWatchWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2178B4C3B83ED728E323D5CB /* GlancelaneWatchWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		84B4C82047ED24B6DB17F112 /* Pages.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9EB3BF71B4AA4D4BBE57451 /* Pages.swift */; };
-		FFD5C49AD9E0A48EFD593DD5 /* Filters.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBCA8040015935E729046F68 /* Filters.swift */; };
-		FC5FAD47102705E7D1583589 /* SmallDeck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FBD7583B587107DC7CF4007 /* SmallDeck.swift */; };
-		85759CB9BAC77CB1D3DB8532 /* Links.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00A773290FA8F97B66D8E487 /* Links.swift */; };
-		89862C63230C74824FE5A132 /* GlancelaneWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC5E9F69D95E4C16EC6FF437 /* GlancelaneWidgets.swift */; };
-		8CE3E0788AD2EB20B21F6EE7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0ECB0B6797BDF32961D969AF /* Assets.xcassets */; };
-		8D4D2C3565740296E9E41944 /* Links.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00A773290FA8F97B66D8E487 /* Links.swift */; };
-		933E1594EE311BCDA800FD71 /* GlancelaneWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 70591C8EB69DFAA426101B45 /* GlancelaneWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		93CF8EB9B6C1D3798A17DCD3 /* DeckIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DF71D230242751FC6E3A9A /* DeckIntent.swift */; };
-		9A996B8514C25EC24FE80113 /* DeckIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DF71D230242751FC6E3A9A /* DeckIntent.swift */; };
-		9C21AAAC11242252E21993C7 /* DeckIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DF71D230242751FC6E3A9A /* DeckIntent.swift */; };
-		A1593C55E7893A1B49152807 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = C863C3C4DB6ED6DD84AA9223 /* Models.swift */; };
-		B03B4818FF9BFAF5E6D61D03 /* DeckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AC07FF7E307E328A97BE292 /* DeckView.swift */; };
-		B190087A439F096A99055A35 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0ECB0B6797BDF32961D969AF /* Assets.xcassets */; };
-		B4C1D1BFE4A2CA98E44E962A /* MergeRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92DF31F91B1926AFD6385AC3 /* MergeRequests.swift */; };
-		BE95982D5E0CA64FBD810920 /* DeckService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF63C6687E216AF1EC0C70E3 /* DeckService.swift */; };
-		C19C1B1D7C53EE15ACEC2725 /* Links.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00A773290FA8F97B66D8E487 /* Links.swift */; };
-		C1EC995595C25A02C4270AF8 /* AccountsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32E6F71CFD1C770B756ACC82 /* AccountsView.swift */; };
-		5F96B108EEDBB225F851DEE2 /* DesktopPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3664EE18F4836B19CB430D33 /* DesktopPanel.swift */; };
-		C64CF6FA19B334D49996F4C3 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = C863C3C4DB6ED6DD84AA9223 /* Models.swift */; };
-		C66D64F6AC08D830D8270757 /* DeckState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FF69954B6D699C0131F240C /* DeckState.swift */; };
-		C6EF7444AFEB15C28A152126 /* MergeRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92DF31F91B1926AFD6385AC3 /* MergeRequests.swift */; };
-		CC80C7012E4BF8409818483F /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 228A598C178142C41B053925 /* Store.swift */; };
-		CDF9ED4BF546FE11DE4AB578 /* Demo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BFD45C9FDED528508ED95AC /* Demo.swift */; };
-		CEA589B5FF52C99D8E2B29B0 /* Links.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00A773290FA8F97B66D8E487 /* Links.swift */; };
-		CF4CA7F949D0F598D4897E6E /* WatchPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = F493BA58D15F4D6798D1869D /* WatchPayload.swift */; };
-		D0C4409413463F6F2FCFA976 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = C863C3C4DB6ED6DD84AA9223 /* Models.swift */; };
-		D67A2D95495C2AD574BE6E15 /* DeckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AC07FF7E307E328A97BE292 /* DeckView.swift */; };
-		D81289BF0640A2F89257236C /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = C863C3C4DB6ED6DD84AA9223 /* Models.swift */; };
-		DB2ED4A01E04DD6DFE63A270 /* WatchSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4216A886DF5D7835793D594 /* WatchSync.swift */; };
-		E51A2374C3A9C917A5631DE7 /* GitLabClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D59F8E7C32059AEE3498578 /* GitLabClient.swift */; };
-		E901A8BAA6EC3CB25669AAAA /* WatchPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = F493BA58D15F4D6798D1869D /* WatchPayload.swift */; };
-		EBDE6E3FAE1E66E2ED1D1EE2 /* GlancelaneWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A3571C4DC4ACA1BC4E6596C /* GlancelaneWatchApp.swift */; };
-		EC3BD967863F8FE9ED2A67A2 /* SummaryWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BC19C12D6F2562FD52D18FB /* SummaryWidget.swift */; };
-		F65A830C8513606396BED8B1 /* GlancelaneWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 856A85DF5D104414F3EDA4B4 /* GlancelaneWatch.app */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		F7A9A3CC2D1856E0AB8CF9FC /* DeckService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF63C6687E216AF1EC0C70E3 /* DeckService.swift */; };
-		FEADB1D0FD49F37B739E34B3 /* GitLabClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D59F8E7C32059AEE3498578 /* GitLabClient.swift */; };
+		0815D09A38292AC950EE540D /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B01893936DE7564D68D4538 /* Models.swift */; };
+		0A8E84EC783879EC6CA872F5 /* WatchPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09E60A9B650C1BA89A285C85 /* WatchPayload.swift */; };
+		169618D4FF424FE00D6999AA /* DeckService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F453131EB796201D7950B4DD /* DeckService.swift */; };
+		19DDC304C847A9F403C58E4A /* DeckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 281CE32299A2A2242582178E /* DeckView.swift */; };
+		1A021803B958D04D3DFA42B9 /* DeckState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F78F1650D684991BA5E3B4B /* DeckState.swift */; };
+		1F34B49194D35C389DDA8FA6 /* DeckState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F78F1650D684991BA5E3B4B /* DeckState.swift */; };
+		25E29B260F60B4449A37278A /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = F95003430D294135224A4155 /* Store.swift */; };
+		2F87B92C9402798901A0B1F9 /* GlancelaneWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB35761B9BA21C27D80CF64A /* GlancelaneWidgets.swift */; };
+		398612E4ABF9006D8B81F7C1 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B01893936DE7564D68D4538 /* Models.swift */; };
+		3BD6B09D75714179D22C8D49 /* GitLabClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7848D9A26157115FF1AF5E22 /* GitLabClient.swift */; };
+		3D42B6D016DA643416ED15E6 /* DeckIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EEC717DA8F5C5B86A0694E5 /* DeckIntent.swift */; };
+		40262795A3FEAE0F3F5D2CB5 /* GlancelaneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72F26935FE54B8A63AC713CD /* GlancelaneApp.swift */; };
+		42287A7CCE212377B09BA678 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = F95003430D294135224A4155 /* Store.swift */; };
+		44DCA358F8E0FF5366D38B8A /* DeckService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F453131EB796201D7950B4DD /* DeckService.swift */; };
+		4797C6138988905060982EF5 /* Links.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00B12FACD822F79652097D6 /* Links.swift */; };
+		4987291FEDBC232791F10552 /* GlancelaneWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 23EBCEA9273390DD4638A95F /* GlancelaneWatch.app */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		4A1200E041E7F2B005BE7EB1 /* DeckService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F453131EB796201D7950B4DD /* DeckService.swift */; };
+		4CBAF5EF78E8C7BDAF47B11A /* Pages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49F40DBD5F978113A4D28568 /* Pages.swift */; };
+		4D0679F00293B43092838CA9 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B01893936DE7564D68D4538 /* Models.swift */; };
+		4D78389D7D31E1C096BF3DB8 /* GlancelaneWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F84D2059121550B0EBA2C4 /* GlancelaneWatchApp.swift */; };
+		501C16A5B68A4E1B0269965B /* DeckIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EEC717DA8F5C5B86A0694E5 /* DeckIntent.swift */; };
+		555C03E6C2BE75FF2B811B13 /* SmallDeck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89ED448D85FE1B1E5664CBA8 /* SmallDeck.swift */; };
+		5718D59D82482929D172A31E /* MergeRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4B947D76EE582D9942AE520 /* MergeRequests.swift */; };
+		579AA16A46D1371B3130AEBF /* DesktopPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F35C1B542E649CE4B900AF8A /* DesktopPanel.swift */; };
+		593101D1B2C80B18CCE0B7C7 /* Demo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 566073BF51578F79CC1AD4E4 /* Demo.swift */; };
+		5B581816BFF92A4EE614FDEF /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F9F249BAF74530CC3837142 /* Components.swift */; };
+		65CA8DC36BCAA45A3116B7B7 /* Links.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00B12FACD822F79652097D6 /* Links.swift */; };
+		6681D6D764BD03CE8AB2F4E2 /* DeckService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F453131EB796201D7950B4DD /* DeckService.swift */; };
+		68E6D5F77D720F61108C27A2 /* GitLabClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7848D9A26157115FF1AF5E22 /* GitLabClient.swift */; };
+		7BDBC87BFC905580817E5BF0 /* WatchSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = C364C9B3D95BDFB03719B5BB /* WatchSync.swift */; };
+		7C3091FD74463E72F4A3BFE0 /* DeckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 281CE32299A2A2242582178E /* DeckView.swift */; };
+		7D8F1D4D863739F639F0179F /* Demo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 566073BF51578F79CC1AD4E4 /* Demo.swift */; };
+		7EF8C21DA5372FC86DF3F51C /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F9F249BAF74530CC3837142 /* Components.swift */; };
+		800589C4E9A740FC7C407ADE /* Pages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49F40DBD5F978113A4D28568 /* Pages.swift */; };
+		863E66455916CFDCE5D8FC79 /* GlancelaneWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 28CA756AA6E773631E1D64D6 /* GlancelaneWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		869E2EB9E2C2D88F9EEBB0A2 /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F5D94162177E981ED1D7CAD /* Notifier.swift */; };
+		88547633C07BEB17CA91A6F6 /* GlancelaneWatchWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2665AA35BAF3E9329E230108 /* GlancelaneWatchWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		885FA926CBDAF4469EEAD604 /* GitLabClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7848D9A26157115FF1AF5E22 /* GitLabClient.swift */; };
+		8F4519FAC17D37A124853CD8 /* GitLabClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7848D9A26157115FF1AF5E22 /* GitLabClient.swift */; };
+		8F9FEF96739C8B81414193D6 /* WatchPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09E60A9B650C1BA89A285C85 /* WatchPayload.swift */; };
+		918C452BC360C011E38EBF65 /* Filters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 774B9DF3ACF05927A2C92F02 /* Filters.swift */; };
+		91DEC7CAED4F129A01E52338 /* DeckIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EEC717DA8F5C5B86A0694E5 /* DeckIntent.swift */; };
+		95D11D240765AEB3EABD1087 /* DeckIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EEC717DA8F5C5B86A0694E5 /* DeckIntent.swift */; };
+		9838BE034F23E7FB0AD7925D /* Links.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00B12FACD822F79652097D6 /* Links.swift */; };
+		98FEF88E23ED36A67560B1B1 /* AccountsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F14DAFF7FF7E571330FFCFF /* AccountsView.swift */; };
+		991AC6C5B78F4654BF42FECE /* Demo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 566073BF51578F79CC1AD4E4 /* Demo.swift */; };
+		9A435FAFEF1308D2E3FF4A59 /* GlancelaneWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB35761B9BA21C27D80CF64A /* GlancelaneWidgets.swift */; };
+		9B0E5A90DC251BFA663234EF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CEB2CA6AF8444CB62B683B50 /* Assets.xcassets */; };
+		9DAAA9A4E820E64C4B945E31 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = F95003430D294135224A4155 /* Store.swift */; };
+		A33B067428D0416F60A70FAD /* WatchPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09E60A9B650C1BA89A285C85 /* WatchPayload.swift */; };
+		A7B20F99544A13A86B87DE5F /* Demo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 566073BF51578F79CC1AD4E4 /* Demo.swift */; };
+		AFCADE75A067DCC6C061C8A4 /* Filters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 774B9DF3ACF05927A2C92F02 /* Filters.swift */; };
+		B2A78E051CF7883716BE1F72 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B01893936DE7564D68D4538 /* Models.swift */; };
+		B3298817622CEE6595585B43 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F9F249BAF74530CC3837142 /* Components.swift */; };
+		B89F5E553E8737CE63FB9435 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CEB2CA6AF8444CB62B683B50 /* Assets.xcassets */; };
+		BB59071D2E0A57BF2D746EBB /* SummaryWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13DFD284F1B23273F242A643 /* SummaryWidget.swift */; };
+		BEFA30635EE140FC04D883A4 /* Activity.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB277CC97CD78F8466B9AA80 /* Activity.swift */; };
+		BF04057B68FB31866ED1C8B5 /* Activity.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB277CC97CD78F8466B9AA80 /* Activity.swift */; };
+		C1098987C3C194CF085C22A7 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = F95003430D294135224A4155 /* Store.swift */; };
+		C1C5D197D327E3985ED03CDC /* WatchPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09E60A9B650C1BA89A285C85 /* WatchPayload.swift */; };
+		C3C5555C3956DB491DF51185 /* PhoneSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BFC7CE0AA4DEE9EAC4EDDFF /* PhoneSync.swift */; };
+		C969009049F0AE9F800B149D /* DeckWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 670E44197538D7EE05EA403A /* DeckWidget.swift */; };
+		D4982F5EA4334C2394555F8A /* Links.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00B12FACD822F79652097D6 /* Links.swift */; };
+		D7FDAA1E1B3F58D55BA17054 /* MergeRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4B947D76EE582D9942AE520 /* MergeRequests.swift */; };
+		D86B9012E546E27A162C5D73 /* MergeRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4B947D76EE582D9942AE520 /* MergeRequests.swift */; };
+		DA63B0AFC03607BF9F62A6E4 /* SmallDeck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89ED448D85FE1B1E5664CBA8 /* SmallDeck.swift */; };
+		DCED3D641846CD273E310143 /* DeckWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 670E44197538D7EE05EA403A /* DeckWidget.swift */; };
+		DD690E92BD9762714578BDC9 /* DeckState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F78F1650D684991BA5E3B4B /* DeckState.swift */; };
+		E0EEF3724B6A7B543ADDC325 /* MergeRequests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4B947D76EE582D9942AE520 /* MergeRequests.swift */; };
+		E4848F2451B4A3189FC216BB /* SummaryWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13DFD284F1B23273F242A643 /* SummaryWidget.swift */; };
+		E58CB1B4D8B3E5479A208914 /* Activity.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB277CC97CD78F8466B9AA80 /* Activity.swift */; };
+		F5AC562BF78BAD4F8558F37C /* Activity.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB277CC97CD78F8466B9AA80 /* Activity.swift */; };
+		FEA4001FDCAD9367AA14EDF1 /* DeckState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F78F1650D684991BA5E3B4B /* DeckState.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		525A2E8936E2A16F5F07F16C /* PBXContainerItemProxy */ = {
+		268A300BB35B3BA1C94C34A0 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 6A186F427F2BA913FCBAA672 /* Project object */;
+			containerPortal = 96B2A2F4F2EC3DF033C4F69F /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = B29823843EFD73DCB2C3446A;
-			remoteInfo = GlancelaneWatch;
-		};
-		542528EDA48E555D194CF360 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 6A186F427F2BA913FCBAA672 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 900D6BB373BB2205005EBF0C;
+			remoteGlobalIDString = 1989722C59DCC34916F2418F;
 			remoteInfo = GlancelaneWidget;
 		};
-		FE826229C3BD511BEB07C19D /* PBXContainerItemProxy */ = {
+		82A71E20198AA9B3A56AE0BD /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 6A186F427F2BA913FCBAA672 /* Project object */;
+			containerPortal = 96B2A2F4F2EC3DF033C4F69F /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 79D5DF9CDADE5F5F0A446F96;
+			remoteGlobalIDString = 2D353A3EFADC17C4F28D06BE;
 			remoteInfo = GlancelaneWatchWidget;
+		};
+		AFB7790D7A21966B128AF248 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 96B2A2F4F2EC3DF033C4F69F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C47FB2FBAF4981A61770EB2A;
+			remoteInfo = GlancelaneWatch;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		033B5952EA31B711EB036FE9 /* Embed Watch Content */ = {
+		08E6F499BB4F4E30EB432A62 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				863E66455916CFDCE5D8FC79 /* GlancelaneWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A5B6FA904612A9850F290FA0 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				88547633C07BEB17CA91A6F6 /* GlancelaneWatchWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AF42EF244B8506143268C85F /* Embed Watch Content */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
 			dstSubfolderSpec = 16;
 			files = (
-				F65A830C8513606396BED8B1 /* GlancelaneWatch.app in Embed Watch Content */,
+				4987291FEDBC232791F10552 /* GlancelaneWatch.app in Embed Watch Content */,
 			);
 			name = "Embed Watch Content";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		0661AEF40FED2A693265E6CA /* Embed Foundation Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				7DA20163ABDE71312B9F4C90 /* GlancelaneWatchWidget.appex in Embed Foundation Extensions */,
-			);
-			name = "Embed Foundation Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		EBA59CA19E3DE552916C3153 /* Embed Foundation Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				933E1594EE311BCDA800FD71 /* GlancelaneWidget.appex in Embed Foundation Extensions */,
-			);
-			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		00A773290FA8F97B66D8E487 /* Links.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Links.swift; sourceTree = "<group>"; };
-		0447E764959E822382CA81B3 /* Glancelane.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Glancelane.xcconfig; sourceTree = "<group>"; };
-		0AF19E18CC9702647588B735 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
-		0ECB0B6797BDF32961D969AF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		0FE8D2EA6943DD7F00BAB298 /* PhoneSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSync.swift; sourceTree = "<group>"; };
-		0FF69954B6D699C0131F240C /* DeckState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckState.swift; sourceTree = "<group>"; };
-		1A3571C4DC4ACA1BC4E6596C /* GlancelaneWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlancelaneWatchApp.swift; sourceTree = "<group>"; };
-		1AC07FF7E307E328A97BE292 /* DeckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckView.swift; sourceTree = "<group>"; };
-		2178B4C3B83ED728E323D5CB /* GlancelaneWatchWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = GlancelaneWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		228A598C178142C41B053925 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
-		32E6F71CFD1C770B756ACC82 /* AccountsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountsView.swift; sourceTree = "<group>"; };
-		3664EE18F4836B19CB430D33 /* DesktopPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopPanel.swift; sourceTree = "<group>"; };
-		6D59F8E7C32059AEE3498578 /* GitLabClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitLabClient.swift; sourceTree = "<group>"; };
-		6EFF5C35CD8C9F3617C16E5E /* Glancelane.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Glancelane.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		70591C8EB69DFAA426101B45 /* GlancelaneWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = GlancelaneWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		7BFD45C9FDED528508ED95AC /* Demo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Demo.swift; sourceTree = "<group>"; };
-		856A85DF5D104414F3EDA4B4 /* GlancelaneWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GlancelaneWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		92DF31F91B1926AFD6385AC3 /* MergeRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MergeRequests.swift; sourceTree = "<group>"; };
-		9BC19C12D6F2562FD52D18FB /* SummaryWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryWidget.swift; sourceTree = "<group>"; };
-		A3DF71D230242751FC6E3A9A /* DeckIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckIntent.swift; sourceTree = "<group>"; };
-		ACC9A3AA15F6B311B3C835E9 /* DeckWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckWidget.swift; sourceTree = "<group>"; };
-		BF63C6687E216AF1EC0C70E3 /* DeckService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckService.swift; sourceTree = "<group>"; };
-		C863C3C4DB6ED6DD84AA9223 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
-		D9EB3BF71B4AA4D4BBE57451 /* Pages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pages.swift; sourceTree = "<group>"; };
-		CBCA8040015935E729046F68 /* Filters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Filters.swift; sourceTree = "<group>"; };
-		3FBD7583B587107DC7CF4007 /* SmallDeck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmallDeck.swift; sourceTree = "<group>"; };
-		E3498EBB04B3E79C6FB99965 /* GlancelaneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlancelaneApp.swift; sourceTree = "<group>"; };
-		E4216A886DF5D7835793D594 /* WatchSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSync.swift; sourceTree = "<group>"; };
-		EC5E9F69D95E4C16EC6FF437 /* GlancelaneWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlancelaneWidgets.swift; sourceTree = "<group>"; };
-		F493BA58D15F4D6798D1869D /* WatchPayload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchPayload.swift; sourceTree = "<group>"; };
+		09E60A9B650C1BA89A285C85 /* WatchPayload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchPayload.swift; sourceTree = "<group>"; };
+		0F5D94162177E981ED1D7CAD /* Notifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifier.swift; sourceTree = "<group>"; };
+		13DFD284F1B23273F242A643 /* SummaryWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryWidget.swift; sourceTree = "<group>"; };
+		23EBCEA9273390DD4638A95F /* GlancelaneWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GlancelaneWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2665AA35BAF3E9329E230108 /* GlancelaneWatchWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = GlancelaneWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		281CE32299A2A2242582178E /* DeckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckView.swift; sourceTree = "<group>"; };
+		28CA756AA6E773631E1D64D6 /* GlancelaneWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = GlancelaneWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		2F78F1650D684991BA5E3B4B /* DeckState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckState.swift; sourceTree = "<group>"; };
+		3BFC7CE0AA4DEE9EAC4EDDFF /* PhoneSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSync.swift; sourceTree = "<group>"; };
+		49F40DBD5F978113A4D28568 /* Pages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pages.swift; sourceTree = "<group>"; };
+		4B01893936DE7564D68D4538 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		566073BF51578F79CC1AD4E4 /* Demo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Demo.swift; sourceTree = "<group>"; };
+		670E44197538D7EE05EA403A /* DeckWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckWidget.swift; sourceTree = "<group>"; };
+		6F9F249BAF74530CC3837142 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		72F26935FE54B8A63AC713CD /* GlancelaneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlancelaneApp.swift; sourceTree = "<group>"; };
+		774B9DF3ACF05927A2C92F02 /* Filters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Filters.swift; sourceTree = "<group>"; };
+		7848D9A26157115FF1AF5E22 /* GitLabClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GitLabClient.swift; sourceTree = "<group>"; };
+		8061FD3DE2D2B194ED4B1C46 /* Glancelane.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Glancelane.xcconfig; sourceTree = "<group>"; };
+		89ED448D85FE1B1E5664CBA8 /* SmallDeck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmallDeck.swift; sourceTree = "<group>"; };
+		8F14DAFF7FF7E571330FFCFF /* AccountsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountsView.swift; sourceTree = "<group>"; };
+		9EEC717DA8F5C5B86A0694E5 /* DeckIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckIntent.swift; sourceTree = "<group>"; };
+		A1F84D2059121550B0EBA2C4 /* GlancelaneWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlancelaneWatchApp.swift; sourceTree = "<group>"; };
+		AB277CC97CD78F8466B9AA80 /* Activity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Activity.swift; sourceTree = "<group>"; };
+		B00B12FACD822F79652097D6 /* Links.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Links.swift; sourceTree = "<group>"; };
+		C364C9B3D95BDFB03719B5BB /* WatchSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSync.swift; sourceTree = "<group>"; };
+		C9BBDC87C9D985EBF510D561 /* Glancelane.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Glancelane.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CB35761B9BA21C27D80CF64A /* GlancelaneWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlancelaneWidgets.swift; sourceTree = "<group>"; };
+		CEB2CA6AF8444CB62B683B50 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F35C1B542E649CE4B900AF8A /* DesktopPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopPanel.swift; sourceTree = "<group>"; };
+		F453131EB796201D7950B4DD /* DeckService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckService.swift; sourceTree = "<group>"; };
+		F4B947D76EE582D9942AE520 /* MergeRequests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MergeRequests.swift; sourceTree = "<group>"; };
+		F95003430D294135224A4155 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
-		29DC650BC0F88A5423AE1F7B /* Shared */ = {
+		1607BA495DBD42D0300AEF77 /* Watch */ = {
 			isa = PBXGroup;
 			children = (
-				A3DF71D230242751FC6E3A9A /* DeckIntent.swift */,
-				BF63C6687E216AF1EC0C70E3 /* DeckService.swift */,
-				0FF69954B6D699C0131F240C /* DeckState.swift */,
-				7BFD45C9FDED528508ED95AC /* Demo.swift */,
-				6D59F8E7C32059AEE3498578 /* GitLabClient.swift */,
-				00A773290FA8F97B66D8E487 /* Links.swift */,
-				92DF31F91B1926AFD6385AC3 /* MergeRequests.swift */,
-				C863C3C4DB6ED6DD84AA9223 /* Models.swift */,
-				228A598C178142C41B053925 /* Store.swift */,
-				F493BA58D15F4D6798D1869D /* WatchPayload.swift */,
-			);
-			path = Shared;
-			sourceTree = "<group>";
-		};
-		30D4605C8851A066C93B1565 = {
-			isa = PBXGroup;
-			children = (
-				0ECB0B6797BDF32961D969AF /* Assets.xcassets */,
-				A7E13E3C0453B94B286C5C54 /* App */,
-				41A6AF4F0931673351434C5C /* Config */,
-				29DC650BC0F88A5423AE1F7B /* Shared */,
-				4DADECB62C7EF9FA145C11EA /* UI */,
-				AE5D787BF3C8E99489D5D9E9 /* Watch */,
-				786A11C205C2EB27E2999DC9 /* Widget */,
-				F35C4BF079289C183E93E3B1 /* Products */,
-			);
-			sourceTree = "<group>";
-		};
-		41A6AF4F0931673351434C5C /* Config */ = {
-			isa = PBXGroup;
-			children = (
-				0447E764959E822382CA81B3 /* Glancelane.xcconfig */,
-			);
-			path = Config;
-			sourceTree = "<group>";
-		};
-		4DADECB62C7EF9FA145C11EA /* UI */ = {
-			isa = PBXGroup;
-			children = (
-				0AF19E18CC9702647588B735 /* Components.swift */,
-				1AC07FF7E307E328A97BE292 /* DeckView.swift */,
-				D9EB3BF71B4AA4D4BBE57451 /* Pages.swift */,
-				CBCA8040015935E729046F68 /* Filters.swift */,
-				3FBD7583B587107DC7CF4007 /* SmallDeck.swift */,
-			);
-			path = UI;
-			sourceTree = "<group>";
-		};
-		786A11C205C2EB27E2999DC9 /* Widget */ = {
-			isa = PBXGroup;
-			children = (
-				EC5E9F69D95E4C16EC6FF437 /* GlancelaneWidgets.swift */,
-				ACC9A3AA15F6B311B3C835E9 /* DeckWidget.swift */,
-				9BC19C12D6F2562FD52D18FB /* SummaryWidget.swift */,
-			);
-			path = Widget;
-			sourceTree = "<group>";
-		};
-		A7E13E3C0453B94B286C5C54 /* App */ = {
-			isa = PBXGroup;
-			children = (
-				32E6F71CFD1C770B756ACC82 /* AccountsView.swift */,
-				3664EE18F4836B19CB430D33 /* DesktopPanel.swift */,
-				E3498EBB04B3E79C6FB99965 /* GlancelaneApp.swift */,
-				0FE8D2EA6943DD7F00BAB298 /* PhoneSync.swift */,
-			);
-			path = App;
-			sourceTree = "<group>";
-		};
-		AE5D787BF3C8E99489D5D9E9 /* Watch */ = {
-			isa = PBXGroup;
-			children = (
-				1A3571C4DC4ACA1BC4E6596C /* GlancelaneWatchApp.swift */,
-				E4216A886DF5D7835793D594 /* WatchSync.swift */,
+				A1F84D2059121550B0EBA2C4 /* GlancelaneWatchApp.swift */,
+				C364C9B3D95BDFB03719B5BB /* WatchSync.swift */,
 			);
 			path = Watch;
 			sourceTree = "<group>";
 		};
-		F35C4BF079289C183E93E3B1 /* Products */ = {
+		41F5917C5B6C0B24AD0D40F3 /* App */ = {
 			isa = PBXGroup;
 			children = (
-				6EFF5C35CD8C9F3617C16E5E /* Glancelane.app */,
-				856A85DF5D104414F3EDA4B4 /* GlancelaneWatch.app */,
-				2178B4C3B83ED728E323D5CB /* GlancelaneWatchWidget.appex */,
-				70591C8EB69DFAA426101B45 /* GlancelaneWidget.appex */,
+				8F14DAFF7FF7E571330FFCFF /* AccountsView.swift */,
+				F35C1B542E649CE4B900AF8A /* DesktopPanel.swift */,
+				72F26935FE54B8A63AC713CD /* GlancelaneApp.swift */,
+				0F5D94162177E981ED1D7CAD /* Notifier.swift */,
+				3BFC7CE0AA4DEE9EAC4EDDFF /* PhoneSync.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		470F03862E5FA7356565095C /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				6F9F249BAF74530CC3837142 /* Components.swift */,
+				281CE32299A2A2242582178E /* DeckView.swift */,
+				774B9DF3ACF05927A2C92F02 /* Filters.swift */,
+				49F40DBD5F978113A4D28568 /* Pages.swift */,
+				89ED448D85FE1B1E5664CBA8 /* SmallDeck.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		515B2BAD8314EE0A86998C3C /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				AB277CC97CD78F8466B9AA80 /* Activity.swift */,
+				9EEC717DA8F5C5B86A0694E5 /* DeckIntent.swift */,
+				F453131EB796201D7950B4DD /* DeckService.swift */,
+				2F78F1650D684991BA5E3B4B /* DeckState.swift */,
+				566073BF51578F79CC1AD4E4 /* Demo.swift */,
+				7848D9A26157115FF1AF5E22 /* GitLabClient.swift */,
+				B00B12FACD822F79652097D6 /* Links.swift */,
+				F4B947D76EE582D9942AE520 /* MergeRequests.swift */,
+				4B01893936DE7564D68D4538 /* Models.swift */,
+				F95003430D294135224A4155 /* Store.swift */,
+				09E60A9B650C1BA89A285C85 /* WatchPayload.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		A228BFB5FF3F20C45C337647 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C9BBDC87C9D985EBF510D561 /* Glancelane.app */,
+				23EBCEA9273390DD4638A95F /* GlancelaneWatch.app */,
+				2665AA35BAF3E9329E230108 /* GlancelaneWatchWidget.appex */,
+				28CA756AA6E773631E1D64D6 /* GlancelaneWidget.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		AC2B349615F1B3190F55F280 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				670E44197538D7EE05EA403A /* DeckWidget.swift */,
+				CB35761B9BA21C27D80CF64A /* GlancelaneWidgets.swift */,
+				13DFD284F1B23273F242A643 /* SummaryWidget.swift */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		B1CAE95045AC0198BFB34B1A /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				8061FD3DE2D2B194ED4B1C46 /* Glancelane.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		CAB5DFA6D98F7C117CD6231E = {
+			isa = PBXGroup;
+			children = (
+				CEB2CA6AF8444CB62B683B50 /* Assets.xcassets */,
+				41F5917C5B6C0B24AD0D40F3 /* App */,
+				B1CAE95045AC0198BFB34B1A /* Config */,
+				515B2BAD8314EE0A86998C3C /* Shared */,
+				470F03862E5FA7356565095C /* UI */,
+				1607BA495DBD42D0300AEF77 /* Watch */,
+				AC2B349615F1B3190F55F280 /* Widget */,
+				A228BFB5FF3F20C45C337647 /* Products */,
+			);
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		79D5DF9CDADE5F5F0A446F96 /* GlancelaneWatchWidget */ = {
+		1989722C59DCC34916F2418F /* GlancelaneWidget */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = CA13DF616836F70D0FF45C80 /* Build configuration list for PBXNativeTarget "GlancelaneWatchWidget" */;
+			buildConfigurationList = DD296EB0691427B4A825A6A9 /* Build configuration list for PBXNativeTarget "GlancelaneWidget" */;
 			buildPhases = (
-				429EFC86AF204AEF70EACB0E /* Sources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = GlancelaneWatchWidget;
-			productName = GlancelaneWatchWidget;
-			productReference = 2178B4C3B83ED728E323D5CB /* GlancelaneWatchWidget.appex */;
-			productType = "com.apple.product-type.app-extension";
-		};
-		900D6BB373BB2205005EBF0C /* GlancelaneWidget */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 40A66722AADD152DFDF782B1 /* Build configuration list for PBXNativeTarget "GlancelaneWidget" */;
-			buildPhases = (
-				6723347542237004CEB9A6B9 /* Sources */,
+				EE3D526ABA8D43DD5AC26DFE /* Sources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			name = GlancelaneWidget;
+			packageProductDependencies = (
+			);
 			productName = GlancelaneWidget;
-			productReference = 70591C8EB69DFAA426101B45 /* GlancelaneWidget.appex */;
+			productReference = 28CA756AA6E773631E1D64D6 /* GlancelaneWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
-		9DF83EDB602E6E322E30220D /* Glancelane */ = {
+		2D353A3EFADC17C4F28D06BE /* GlancelaneWatchWidget */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 362393786E9841ACBAE7B0A4 /* Build configuration list for PBXNativeTarget "Glancelane" */;
+			buildConfigurationList = BE619B3AF5DBA458C8AD2565 /* Build configuration list for PBXNativeTarget "GlancelaneWatchWidget" */;
 			buildPhases = (
-				65F2DAF1600AD36CF86DB9D9 /* Sources */,
-				08A1BA55B4F3489269364D52 /* Resources */,
-				EBA59CA19E3DE552916C3153 /* Embed Foundation Extensions */,
-				033B5952EA31B711EB036FE9 /* Embed Watch Content */,
+				09B2694DE2289A9B7997093C /* Sources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				5C3E51A99CDBB4983A3750E2 /* PBXTargetDependency */,
-				F165BE8E95D94CFB8F891D5E /* PBXTargetDependency */,
+			);
+			name = GlancelaneWatchWidget;
+			packageProductDependencies = (
+			);
+			productName = GlancelaneWatchWidget;
+			productReference = 2665AA35BAF3E9329E230108 /* GlancelaneWatchWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		7E40C82094CD9FF1AA96694B /* Glancelane */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0D22507A72995FC3F2D1A8C9 /* Build configuration list for PBXNativeTarget "Glancelane" */;
+			buildPhases = (
+				A1A19E4DD262196568B31563 /* Sources */,
+				027724B796F23272E0ACED36 /* Resources */,
+				08E6F499BB4F4E30EB432A62 /* Embed Foundation Extensions */,
+				AF42EF244B8506143268C85F /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6EBFA7ADFB5F5D806C9AC509 /* PBXTargetDependency */,
+				0AF04BC6396EC78FF7B169FD /* PBXTargetDependency */,
 			);
 			name = Glancelane;
+			packageProductDependencies = (
+			);
 			productName = Glancelane;
-			productReference = 6EFF5C35CD8C9F3617C16E5E /* Glancelane.app */;
+			productReference = C9BBDC87C9D985EBF510D561 /* Glancelane.app */;
 			productType = "com.apple.product-type.application";
 		};
-		B29823843EFD73DCB2C3446A /* GlancelaneWatch */ = {
+		C47FB2FBAF4981A61770EB2A /* GlancelaneWatch */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = CB1B8998E9857F228F1248E3 /* Build configuration list for PBXNativeTarget "GlancelaneWatch" */;
+			buildConfigurationList = 561DCBC0377734E65D09DB68 /* Build configuration list for PBXNativeTarget "GlancelaneWatch" */;
 			buildPhases = (
-				FD8F2368220A667FE127C895 /* Sources */,
-				2858A4B0D10E7142D8C2CE59 /* Resources */,
-				0661AEF40FED2A693265E6CA /* Embed Foundation Extensions */,
+				FB9710A0086E5BEDA112FEED /* Sources */,
+				15F526BB94B8672D22EB11C1 /* Resources */,
+				A5B6FA904612A9850F290FA0 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				E60C3C35D990F088C2C00056 /* PBXTargetDependency */,
+				6AB19BE0B603A805C8CAAD0A /* PBXTargetDependency */,
 			);
 			name = GlancelaneWatch;
+			packageProductDependencies = (
+			);
 			productName = GlancelaneWatch;
-			productReference = 856A85DF5D104414F3EDA4B4 /* GlancelaneWatch.app */;
+			productReference = 23EBCEA9273390DD4638A95F /* GlancelaneWatch.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		6A186F427F2BA913FCBAA672 /* Project object */ = {
+		96B2A2F4F2EC3DF033C4F69F /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
-					79D5DF9CDADE5F5F0A446F96 = {
+					1989722C59DCC34916F2418F = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
-					900D6BB373BB2205005EBF0C = {
+					2D353A3EFADC17C4F28D06BE = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
-					9DF83EDB602E6E322E30220D = {
+					7E40C82094CD9FF1AA96694B = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
-					B29823843EFD73DCB2C3446A = {
+					C47FB2FBAF4981A61770EB2A = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
 			};
-			buildConfigurationList = 0E5E8ADA4CCD48C9747003A9 /* Build configuration list for PBXProject "Glancelane" */;
-			compatibilityVersion = "Xcode 14.0";
+			buildConfigurationList = D0BCEE9AF2657D913D30972A /* Build configuration list for PBXProject "Glancelane" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
 				en,
 			);
-			mainGroup = 30D4605C8851A066C93B1565;
+			mainGroup = CAB5DFA6D98F7C117CD6231E;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A228BFB5FF3F20C45C337647 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				9DF83EDB602E6E322E30220D /* Glancelane */,
-				B29823843EFD73DCB2C3446A /* GlancelaneWatch */,
-				79D5DF9CDADE5F5F0A446F96 /* GlancelaneWatchWidget */,
-				900D6BB373BB2205005EBF0C /* GlancelaneWidget */,
+				7E40C82094CD9FF1AA96694B /* Glancelane */,
+				1989722C59DCC34916F2418F /* GlancelaneWidget */,
+				C47FB2FBAF4981A61770EB2A /* GlancelaneWatch */,
+				2D353A3EFADC17C4F28D06BE /* GlancelaneWatchWidget */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		08A1BA55B4F3489269364D52 /* Resources */ = {
+		027724B796F23272E0ACED36 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8CE3E0788AD2EB20B21F6EE7 /* Assets.xcassets in Resources */,
+				B89F5E553E8737CE63FB9435 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		2858A4B0D10E7142D8C2CE59 /* Resources */ = {
+		15F526BB94B8672D22EB11C1 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B190087A439F096A99055A35 /* Assets.xcassets in Resources */,
+				9B0E5A90DC251BFA663234EF /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		429EFC86AF204AEF70EACB0E /* Sources */ = {
+		09B2694DE2289A9B7997093C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				89862C63230C74824FE5A132 /* GlancelaneWidgets.swift in Sources */,
-				4AE2B4643A6A1B9F3FB88A0B /* DeckIntent.swift in Sources */,
-				BE95982D5E0CA64FBD810920 /* DeckService.swift in Sources */,
-				C66D64F6AC08D830D8270757 /* DeckState.swift in Sources */,
-				0B758AA5AF74D39CBEF8C00D /* DeckWidget.swift in Sources */,
-				CDF9ED4BF546FE11DE4AB578 /* Demo.swift in Sources */,
-				533A77E23F5CB2E5AE80DD66 /* GitLabClient.swift in Sources */,
-				8D4D2C3565740296E9E41944 /* Links.swift in Sources */,
-				C6EF7444AFEB15C28A152126 /* MergeRequests.swift in Sources */,
-				D0C4409413463F6F2FCFA976 /* Models.swift in Sources */,
-				7C8D0D2A4D0E6AE8BA251DE6 /* Store.swift in Sources */,
-				EC3BD967863F8FE9ED2A67A2 /* SummaryWidget.swift in Sources */,
-				188EC6C435059406E98C0CA1 /* WatchPayload.swift in Sources */,
+				F5AC562BF78BAD4F8558F37C /* Activity.swift in Sources */,
+				95D11D240765AEB3EABD1087 /* DeckIntent.swift in Sources */,
+				6681D6D764BD03CE8AB2F4E2 /* DeckService.swift in Sources */,
+				1A021803B958D04D3DFA42B9 /* DeckState.swift in Sources */,
+				C969009049F0AE9F800B149D /* DeckWidget.swift in Sources */,
+				593101D1B2C80B18CCE0B7C7 /* Demo.swift in Sources */,
+				8F4519FAC17D37A124853CD8 /* GitLabClient.swift in Sources */,
+				9A435FAFEF1308D2E3FF4A59 /* GlancelaneWidgets.swift in Sources */,
+				9838BE034F23E7FB0AD7925D /* Links.swift in Sources */,
+				E0EEF3724B6A7B543ADDC325 /* MergeRequests.swift in Sources */,
+				398612E4ABF9006D8B81F7C1 /* Models.swift in Sources */,
+				42287A7CCE212377B09BA678 /* Store.swift in Sources */,
+				BB59071D2E0A57BF2D746EBB /* SummaryWidget.swift in Sources */,
+				8F9FEF96739C8B81414193D6 /* WatchPayload.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		65F2DAF1600AD36CF86DB9D9 /* Sources */ = {
+		A1A19E4DD262196568B31563 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C1EC995595C25A02C4270AF8 /* AccountsView.swift in Sources */,
-				5F96B108EEDBB225F851DEE2 /* DesktopPanel.swift in Sources */,
-				3CA9CCC5852F98F0A6AEFFDC /* GlancelaneApp.swift in Sources */,
-				6CC4D281E12086DCC4F26853 /* Components.swift in Sources */,
-				93CF8EB9B6C1D3798A17DCD3 /* DeckIntent.swift in Sources */,
-				2A316AC4B0F42C6C1121E664 /* DeckService.swift in Sources */,
-				0D9C900BAE26FBEBC9FC5B1A /* DeckState.swift in Sources */,
-				B03B4818FF9BFAF5E6D61D03 /* DeckView.swift in Sources */,
-				33EDBD7082548DEF636FC32B /* Demo.swift in Sources */,
-				FEADB1D0FD49F37B739E34B3 /* GitLabClient.swift in Sources */,
-				C19C1B1D7C53EE15ACEC2725 /* Links.swift in Sources */,
-				46A42E67C503617F7D01C24A /* MergeRequests.swift in Sources */,
-				A1593C55E7893A1B49152807 /* Models.swift in Sources */,
-				2FAB8DFAF37A9AEEB69C0A04 /* Pages.swift in Sources */,
-				BB7C16CAE041300BB1DF61BD /* Filters.swift in Sources */,
-				41B146B5568451CAD1C21783 /* SmallDeck.swift in Sources */,
-				41AD1C690CE3EF12C81F32EA /* PhoneSync.swift in Sources */,
-				1FAB92AFCAFA4E5DFD0826B3 /* Store.swift in Sources */,
-				52AE8A8B6CCE8376ABE59F80 /* WatchPayload.swift in Sources */,
+				98FEF88E23ED36A67560B1B1 /* AccountsView.swift in Sources */,
+				BEFA30635EE140FC04D883A4 /* Activity.swift in Sources */,
+				B3298817622CEE6595585B43 /* Components.swift in Sources */,
+				3D42B6D016DA643416ED15E6 /* DeckIntent.swift in Sources */,
+				4A1200E041E7F2B005BE7EB1 /* DeckService.swift in Sources */,
+				DD690E92BD9762714578BDC9 /* DeckState.swift in Sources */,
+				7C3091FD74463E72F4A3BFE0 /* DeckView.swift in Sources */,
+				A7B20F99544A13A86B87DE5F /* Demo.swift in Sources */,
+				579AA16A46D1371B3130AEBF /* DesktopPanel.swift in Sources */,
+				AFCADE75A067DCC6C061C8A4 /* Filters.swift in Sources */,
+				3BD6B09D75714179D22C8D49 /* GitLabClient.swift in Sources */,
+				40262795A3FEAE0F3F5D2CB5 /* GlancelaneApp.swift in Sources */,
+				D4982F5EA4334C2394555F8A /* Links.swift in Sources */,
+				D7FDAA1E1B3F58D55BA17054 /* MergeRequests.swift in Sources */,
+				0815D09A38292AC950EE540D /* Models.swift in Sources */,
+				869E2EB9E2C2D88F9EEBB0A2 /* Notifier.swift in Sources */,
+				4CBAF5EF78E8C7BDAF47B11A /* Pages.swift in Sources */,
+				C3C5555C3956DB491DF51185 /* PhoneSync.swift in Sources */,
+				DA63B0AFC03607BF9F62A6E4 /* SmallDeck.swift in Sources */,
+				25E29B260F60B4449A37278A /* Store.swift in Sources */,
+				A33B067428D0416F60A70FAD /* WatchPayload.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		6723347542237004CEB9A6B9 /* Sources */ = {
+		EE3D526ABA8D43DD5AC26DFE /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				53D426C926F6C18A7455465D /* GlancelaneWidgets.swift in Sources */,
-				6B8EDAEA584362102A9C403F /* Components.swift in Sources */,
-				9A996B8514C25EC24FE80113 /* DeckIntent.swift in Sources */,
-				1D2061E1AE33B11DC181A3DB /* DeckService.swift in Sources */,
-				2B1700BBC26591C8892B796F /* DeckState.swift in Sources */,
-				D67A2D95495C2AD574BE6E15 /* DeckView.swift in Sources */,
-				2C7FB1A6A67241B1B3A9F303 /* DeckWidget.swift in Sources */,
-				0508C95F941B28F8D01B7B53 /* Demo.swift in Sources */,
-				10C5834511C5D4C3BA188CB7 /* GitLabClient.swift in Sources */,
-				CEA589B5FF52C99D8E2B29B0 /* Links.swift in Sources */,
-				213FD36C71C8AD44863F79A6 /* MergeRequests.swift in Sources */,
-				D81289BF0640A2F89257236C /* Models.swift in Sources */,
-				84B4C82047ED24B6DB17F112 /* Pages.swift in Sources */,
-				FFD5C49AD9E0A48EFD593DD5 /* Filters.swift in Sources */,
-				FC5FAD47102705E7D1583589 /* SmallDeck.swift in Sources */,
-				3AED93FE4DF5636346D00F7A /* Store.swift in Sources */,
-				4BB587773A3CD2A01F273166 /* SummaryWidget.swift in Sources */,
-				E901A8BAA6EC3CB25669AAAA /* WatchPayload.swift in Sources */,
+				BF04057B68FB31866ED1C8B5 /* Activity.swift in Sources */,
+				7EF8C21DA5372FC86DF3F51C /* Components.swift in Sources */,
+				501C16A5B68A4E1B0269965B /* DeckIntent.swift in Sources */,
+				44DCA358F8E0FF5366D38B8A /* DeckService.swift in Sources */,
+				1F34B49194D35C389DDA8FA6 /* DeckState.swift in Sources */,
+				19DDC304C847A9F403C58E4A /* DeckView.swift in Sources */,
+				DCED3D641846CD273E310143 /* DeckWidget.swift in Sources */,
+				7D8F1D4D863739F639F0179F /* Demo.swift in Sources */,
+				918C452BC360C011E38EBF65 /* Filters.swift in Sources */,
+				68E6D5F77D720F61108C27A2 /* GitLabClient.swift in Sources */,
+				2F87B92C9402798901A0B1F9 /* GlancelaneWidgets.swift in Sources */,
+				4797C6138988905060982EF5 /* Links.swift in Sources */,
+				5718D59D82482929D172A31E /* MergeRequests.swift in Sources */,
+				4D0679F00293B43092838CA9 /* Models.swift in Sources */,
+				800589C4E9A740FC7C407ADE /* Pages.swift in Sources */,
+				555C03E6C2BE75FF2B811B13 /* SmallDeck.swift in Sources */,
+				9DAAA9A4E820E64C4B945E31 /* Store.swift in Sources */,
+				E4848F2451B4A3189FC216BB /* SummaryWidget.swift in Sources */,
+				C1C5D197D327E3985ED03CDC /* WatchPayload.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		FD8F2368220A667FE127C895 /* Sources */ = {
+		FB9710A0086E5BEDA112FEED /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				EBDE6E3FAE1E66E2ED1D1EE2 /* GlancelaneWatchApp.swift in Sources */,
-				5A9C8EF59F18A477149ED665 /* Components.swift in Sources */,
-				9C21AAAC11242252E21993C7 /* DeckIntent.swift in Sources */,
-				F7A9A3CC2D1856E0AB8CF9FC /* DeckService.swift in Sources */,
-				4FA46D567DB123D096FC7BCF /* DeckState.swift in Sources */,
-				4F458044FDC90DD164348E8C /* Demo.swift in Sources */,
-				E51A2374C3A9C917A5631DE7 /* GitLabClient.swift in Sources */,
-				85759CB9BAC77CB1D3DB8532 /* Links.swift in Sources */,
-				B4C1D1BFE4A2CA98E44E962A /* MergeRequests.swift in Sources */,
-				C64CF6FA19B334D49996F4C3 /* Models.swift in Sources */,
-				CC80C7012E4BF8409818483F /* Store.swift in Sources */,
-				CF4CA7F949D0F598D4897E6E /* WatchPayload.swift in Sources */,
-				DB2ED4A01E04DD6DFE63A270 /* WatchSync.swift in Sources */,
+				E58CB1B4D8B3E5479A208914 /* Activity.swift in Sources */,
+				5B581816BFF92A4EE614FDEF /* Components.swift in Sources */,
+				91DEC7CAED4F129A01E52338 /* DeckIntent.swift in Sources */,
+				169618D4FF424FE00D6999AA /* DeckService.swift in Sources */,
+				FEA4001FDCAD9367AA14EDF1 /* DeckState.swift in Sources */,
+				991AC6C5B78F4654BF42FECE /* Demo.swift in Sources */,
+				885FA926CBDAF4469EEAD604 /* GitLabClient.swift in Sources */,
+				4D78389D7D31E1C096BF3DB8 /* GlancelaneWatchApp.swift in Sources */,
+				65CA8DC36BCAA45A3116B7B7 /* Links.swift in Sources */,
+				D86B9012E546E27A162C5D73 /* MergeRequests.swift in Sources */,
+				B2A78E051CF7883716BE1F72 /* Models.swift in Sources */,
+				C1098987C3C194CF085C22A7 /* Store.swift in Sources */,
+				0A8E84EC783879EC6CA872F5 /* WatchPayload.swift in Sources */,
+				7BDBC87BFC905580817E5BF0 /* WatchSync.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		5C3E51A99CDBB4983A3750E2 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 900D6BB373BB2205005EBF0C /* GlancelaneWidget */;
-			targetProxy = 542528EDA48E555D194CF360 /* PBXContainerItemProxy */;
-		};
-		E60C3C35D990F088C2C00056 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 79D5DF9CDADE5F5F0A446F96 /* GlancelaneWatchWidget */;
-			targetProxy = FE826229C3BD511BEB07C19D /* PBXContainerItemProxy */;
-		};
-		F165BE8E95D94CFB8F891D5E /* PBXTargetDependency */ = {
+		0AF04BC6396EC78FF7B169FD /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			platformFilter = ios;
-			target = B29823843EFD73DCB2C3446A /* GlancelaneWatch */;
-			targetProxy = 525A2E8936E2A16F5F07F16C /* PBXContainerItemProxy */;
+			target = C47FB2FBAF4981A61770EB2A /* GlancelaneWatch */;
+			targetProxy = AFB7790D7A21966B128AF248 /* PBXContainerItemProxy */;
+		};
+		6AB19BE0B603A805C8CAAD0A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2D353A3EFADC17C4F28D06BE /* GlancelaneWatchWidget */;
+			targetProxy = 82A71E20198AA9B3A56AE0BD /* PBXContainerItemProxy */;
+		};
+		6EBFA7ADFB5F5D806C9AC509 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1989722C59DCC34916F2418F /* GlancelaneWidget */;
+			targetProxy = 268A300BB35B3BA1C94C34A0 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		086B2FF9A23F9A917D729084 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = Generated/Glancelane.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				INFOPLIST_FILE = "Generated/Glancelane-Info.plist";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_ID)";
-				SDKROOT = auto;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
-				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		23AB8506270167DE170CF85D /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = Generated/Glancelane.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				INFOPLIST_FILE = "Generated/Glancelane-Info.plist";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_ID)";
-				SDKROOT = auto;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
-				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		2DC6525D110FA32C9901FE0E /* Release */ = {
+		288A76F241E7810443E1A182 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = Generated/GlancelaneWatchWidget.entitlements;
@@ -571,11 +553,11 @@
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 4;
 			};
-			name = Release;
+			name = Debug;
 		};
-		442F400409277CE92EF293D6 /* Debug */ = {
+		4B9CF4CE817A5B862979EF5D /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0447E764959E822382CA81B3 /* Glancelane.xcconfig */;
+			baseConfigurationReference = 8061FD3DE2D2B194ED4B1C46 /* Glancelane.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -609,7 +591,89 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 8;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		4D243257737E87D1F480A142 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Generated/Glancelane.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "Generated/Glancelane-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_ID)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		59DEDF84AC1C4C46375E8C4E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8061FD3DE2D2B194ED4B1C46 /* Glancelane.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 8;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -641,7 +705,61 @@
 			};
 			name = Debug;
 		};
-		587A59B7AAF082524FA75289 /* Debug */ = {
+		7C0EC5E892F3C7B085F6313C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Generated/Glancelane.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = "Generated/Glancelane-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_ID)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		88D10442065B4648D138ACF4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Generated/GlancelaneWatch.entitlements;
+				INFOPLIST_FILE = "Generated/GlancelaneWatch-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_ID).watchkitapp";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		9B28C43A3003D565363213EE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Generated/GlancelaneWidget.entitlements;
+				INFOPLIST_FILE = "Generated/GlancelaneWidget-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_ID).widget";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B76AD7F451974D4A855527DF /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = Generated/GlancelaneWatchWidget.entitlements;
@@ -656,9 +774,9 @@
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 4;
 			};
-			name = Debug;
+			name = Release;
 		};
-		61342B6EEEDF625ACB4F5FF1 /* Release */ = {
+		CF68D5E8244BC77A5FBE45A7 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -671,7 +789,7 @@
 			};
 			name = Release;
 		};
-		72117163BC4C5D71E14C4911 /* Release */ = {
+		E3A401D37D53AC026E6DBC16 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = Generated/GlancelaneWidget.entitlements;
@@ -690,150 +808,56 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
-		};
-		78C0B1690AEFD607DD359371 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = Generated/GlancelaneWatch.entitlements;
-				INFOPLIST_FILE = "Generated/GlancelaneWatch-Info.plist";
-				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_ID).watchkitapp";
-				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = 4;
-			};
-			name = Debug;
-		};
-		9CB42F1A2196518319DBC7AF /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0447E764959E822382CA81B3 /* Glancelane.xcconfig */;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_STYLE = Automatic;
-				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 5;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 0.1.0;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_COMPILATION_MODE = wholemodule;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_VERSION = 5.0;
-				WATCHOS_DEPLOYMENT_TARGET = 10.0;
-			};
-			name = Release;
-		};
-		F697FB998B039C67E4B69658 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Generated/GlancelaneWidget.entitlements;
-				INFOPLIST_FILE = "Generated/GlancelaneWidget-Info.plist";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_ID).widget";
-				SDKROOT = auto;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
-				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		0E5E8ADA4CCD48C9747003A9 /* Build configuration list for PBXProject "Glancelane" */ = {
+		0D22507A72995FC3F2D1A8C9 /* Build configuration list for PBXNativeTarget "Glancelane" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				442F400409277CE92EF293D6 /* Debug */,
-				9CB42F1A2196518319DBC7AF /* Release */,
+				4D243257737E87D1F480A142 /* Debug */,
+				7C0EC5E892F3C7B085F6313C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		362393786E9841ACBAE7B0A4 /* Build configuration list for PBXNativeTarget "Glancelane" */ = {
+		561DCBC0377734E65D09DB68 /* Build configuration list for PBXNativeTarget "GlancelaneWatch" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				23AB8506270167DE170CF85D /* Debug */,
-				086B2FF9A23F9A917D729084 /* Release */,
+				88D10442065B4648D138ACF4 /* Debug */,
+				CF68D5E8244BC77A5FBE45A7 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		40A66722AADD152DFDF782B1 /* Build configuration list for PBXNativeTarget "GlancelaneWidget" */ = {
+		BE619B3AF5DBA458C8AD2565 /* Build configuration list for PBXNativeTarget "GlancelaneWatchWidget" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				F697FB998B039C67E4B69658 /* Debug */,
-				72117163BC4C5D71E14C4911 /* Release */,
+				288A76F241E7810443E1A182 /* Debug */,
+				B76AD7F451974D4A855527DF /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		CA13DF616836F70D0FF45C80 /* Build configuration list for PBXNativeTarget "GlancelaneWatchWidget" */ = {
+		D0BCEE9AF2657D913D30972A /* Build configuration list for PBXProject "Glancelane" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				587A59B7AAF082524FA75289 /* Debug */,
-				2DC6525D110FA32C9901FE0E /* Release */,
+				59DEDF84AC1C4C46375E8C4E /* Debug */,
+				4B9CF4CE817A5B862979EF5D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		CB1B8998E9857F228F1248E3 /* Build configuration list for PBXNativeTarget "GlancelaneWatch" */ = {
+		DD296EB0691427B4A825A6A9 /* Build configuration list for PBXNativeTarget "GlancelaneWidget" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				78C0B1690AEFD607DD359371 /* Debug */,
-				61342B6EEEDF625ACB4F5FF1 /* Release */,
+				9B28C43A3003D565363213EE /* Debug */,
+				E3A401D37D53AC026E6DBC16 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = 6A186F427F2BA913FCBAA672 /* Project object */;
+	rootObject = 96B2A2F4F2EC3DF033C4F69F /* Project object */;
 }

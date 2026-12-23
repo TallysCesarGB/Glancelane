@@ -2,7 +2,12 @@ import SwiftUI
 
 @main
 struct GlancelaneApp: App {
+    #if os(iOS)
+    @Environment(\.scenePhase) private var scenePhase
+    #endif
+
     init() {
+        Notifier.shared.start()
         #if os(iOS)
         PhoneSync.shared.start()
         #endif
@@ -12,6 +17,12 @@ struct GlancelaneApp: App {
         WindowGroup { ContentView() }
         #if os(macOS)
             .defaultSize(width: 760, height: 520)
+        #else
+            .onChange(of: scenePhase) { if scenePhase == .background { Notifier.shared.scheduleRefresh() } }
+            .backgroundTask(.appRefresh(Notifier.refreshID)) {
+                await Notifier.shared.scheduleRefresh()
+                await Notifier.shared.check()
+            }
         #endif
     }
 }

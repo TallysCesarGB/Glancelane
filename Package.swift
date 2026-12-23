@@ -7,7 +7,7 @@ let package = Package(
     platforms: [.macOS(.v14)],
     targets: [
         .target(name: "GlancelaneCore", path: "Shared", sources: [
-            "Models.swift", "MergeRequests.swift", "DeckState.swift", "Demo.swift", "GitLabClient.swift", "Links.swift"
+            "Models.swift", "Activity.swift", "MergeRequests.swift", "DeckState.swift", "Demo.swift", "GitLabClient.swift", "Links.swift"
         ]),
         .testTarget(name: "GlancelaneCoreTests", dependencies: ["GlancelaneCore"])
     ]

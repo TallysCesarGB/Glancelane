@@ -12,6 +12,9 @@ xcuserdata/
 *.ipa
 *.dSYM/
 *.log
+*.logarchive/
+*.xcarchive/
+*.trace/
 
 # Dados pessoais: Team ID e identificador de quem compila
 Config/Local.xcconfig
