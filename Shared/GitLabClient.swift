@@ -22,8 +22,10 @@ enum GitLabError: LocalizedError {
 struct GitLabClient {
     let baseURL: URL
     let token: String
+    /// Os testes trocam por uma sessão sem rede.
+    var session = GitLabClient.defaultSession
 
-    private static let session: URLSession = {
+    private static let defaultSession: URLSession = {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.timeoutIntervalForRequest = 15
         return URLSession(configuration: configuration)
@@ -247,6 +249,48 @@ struct GitLabClient {
         return user.items?.nodes ?? []
     }
 
+    // MARK: Avisos
+
+    /// Novidades nas issues e MRs em que a conta é autora, responsável ou revisora.
+    func activity(account: Account, since: Date) async throws -> [ActivityAlert] {
+        let after = ["updated_after": ISO8601DateFormatter().string(from: since),
+                     "order_by": "updated_at", "sort": "desc", "per_page": "100"]
+        @Sendable func list(_ path: String, _ extra: [String: String]) async throws -> [ActivityItem] {
+            try await get(path, after.merging(extra) { $1 })
+        }
+        async let assignedIssues = list("issues", ["scope": "assigned_to_me"])
+        async let ownIssues = list("issues", ["scope": "created_by_me"])
+        async let assignedMRs = list("merge_requests", ["scope": "assigned_to_me"])
+        async let ownMRs = list("merge_requests", ["scope": "created_by_me"])
+        async let reviews = list("merge_requests", ["scope": "all", "reviewer_username": account.username])
+
+        let issues = try await assignedIssues + ownIssues
+        let mrs = try await assignedMRs + ownMRs + reviews
+        var seen = Set<URL>()
+        let items = (issues.map { (Activity.Kind.issue, $0) } + mrs.map { (.mergeRequest, $0) })
+            .filter { seen.insert($0.1.webUrl).inserted }
+
+        return try await withThrowingTaskGroup(of: [ActivityAlert].self) { group in
+            for (kind, item) in items {
+                group.addTask {
+                    let notes = try await notes(kind, item)
+                    return Activity.alerts(kind: kind, item: item, notes: notes, account: account, since: since)
+                }
+            }
+            return try await group.reduce(into: []) { $0 += $1 }.sorted { $0.date < $1.date }
+        }
+    }
+
+    private func notes(_ kind: Activity.Kind, _ item: ActivityItem) async throws -> [ActivityNote] {
+        let path = "projects/\(item.projectId)/\(kind == .issue ? "issues" : "merge_requests")/\(item.iid)/notes"
+        do {
+            return try await get(path, ["order_by": "created_at", "sort": "desc", "per_page": "50"])
+        } catch GitLabError.forbidden, GitLabError.http(404) {
+            // Um item sem acesso não pode impedir os avisos dos outros.
+            return []
+        }
+    }
+
     // MARK: HTTP
 
     private static let restDecoder: JSONDecoder = {
@@ -293,7 +337,7 @@ struct GitLabClient {
     private func send(_ original: URLRequest) async throws -> (Data, HTTPURLResponse) {
         var request = original
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-        let (data, response) = try await Self.session.data(for: request)
+        let (data, response) = try await session.data(for: request)
         guard let http = response as? HTTPURLResponse else { throw GitLabError.http(0) }
         switch http.statusCode {
         case 200..<300: return (data, http)

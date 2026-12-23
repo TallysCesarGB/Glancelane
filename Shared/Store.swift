@@ -63,6 +63,12 @@ enum Store {
 
     static func markSeen(_ mr: MergeRequest) { seenNotes[mr.key] = mr.notes }
 
+    // MARK: Avisos
+
+    static func activity(_ account: Account) -> ActivityState? { read("activity-\(account.id)") }
+    static func setActivity(_ state: ActivityState, _ account: Account) { write(state, "activity-\(account.id)") }
+    static func resetActivity(_ account: Account) { defaults.removeObject(forKey: "activity-\(account.id)") }
+
     // MARK: Cache
 
     struct Cached<T: Codable>: Codable {
@@ -102,6 +108,7 @@ enum Store {
     static func remove(_ account: Account) {
         Keychain.delete(account: account.id.uuidString)
         accounts.removeAll { $0.id == account.id }
+        resetActivity(account)
         clearCache()
     }
 
