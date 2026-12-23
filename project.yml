@@ -1,0 +1,112 @@
+name: Glancelane
+configFiles:
+  Debug: Config/Glancelane.xcconfig
+  Release: Config/Glancelane.xcconfig
+options:
+  createIntermediateGroups: true
+  deploymentTarget: { iOS: "17.0", macOS: "14.0", watchOS: "10.0" }
+settings:
+  SWIFT_VERSION: "5.0"
+  MARKETING_VERSION: "0.1.0"
+  CURRENT_PROJECT_VERSION: "5"
+  CODE_SIGN_STYLE: Automatic
+
+targetTemplates:
+  Common:
+    info:
+      path: Generated/${target_name}-Info.plist
+      properties:
+        CFBundleDisplayName: Glancelane
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        AppGroup: $(APP_GROUP)
+        KeychainGroup: $(KEYCHAIN_GROUP)
+    entitlements:
+      path: Generated/${target_name}.entitlements
+      properties:
+        com.apple.security.application-groups: [$(APP_GROUP)]
+        keychain-access-groups: [$(KEYCHAIN_GROUP)]
+
+targets:
+  Glancelane:
+    type: application
+    platform: auto
+    supportedDestinations: [iOS, macOS]
+    templates: [Common]
+    sources: [App, UI, Shared, Assets.xcassets]
+    info:
+      path: Generated/Glancelane-Info.plist
+      properties:
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        LSApplicationCategoryType: public.app-category.developer-tools
+        CFBundleURLTypes:
+          - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
+            CFBundleURLSchemes: [glancelane]
+    entitlements:
+      path: Generated/Glancelane.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID)
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - target: GlancelaneWidget
+      - target: GlancelaneWatch
+        platformFilter: iOS
+
+  GlancelaneWidget:
+    type: app-extension
+    platform: auto
+    supportedDestinations: [iOS, macOS]
+    templates: [Common]
+    sources: [Widget, UI, Shared]
+    info:
+      path: Generated/GlancelaneWidget-Info.plist
+      properties:
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+    entitlements:
+      path: Generated/GlancelaneWidget.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID).widget
+      TARGETED_DEVICE_FAMILY: "1,2"
+
+  GlancelaneWatch:
+    type: application
+    platform: watchOS
+    templates: [Common]
+    sources: [Watch, UI/Components.swift, Shared, Assets.xcassets]
+    info:
+      path: Generated/GlancelaneWatch-Info.plist
+      properties:
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: $(APP_ID)
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID).watchkitapp
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      SKIP_INSTALL: "YES"
+    dependencies:
+      - target: GlancelaneWatchWidget
+
+  GlancelaneWatchWidget:
+    type: app-extension
+    platform: watchOS
+    templates: [Common]
+    sources: [Widget, Shared]
+    info:
+      path: Generated/GlancelaneWatchWidget-Info.plist
+      properties:
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID).watchkitapp.widget
+
+schemes:
+  Glancelane:
+    build: { targets: { Glancelane: all } }
+  GlancelaneWatch:
+    build: { targets: { GlancelaneWatch: all } }

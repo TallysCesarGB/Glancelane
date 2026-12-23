@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+
+# Xcode e Swift
+.build/
+.swiftpm/
+DerivedData/
+build/
+xcuserdata/
+*.xcuserstate
+*.xcresult
+*.ipa
+*.dSYM/
+*.log
+
+# Dados pessoais: Team ID e identificador de quem compila
+Config/Local.xcconfig
+
+# Segredos e assinatura
+.env
+.env.*
+*.pem
+*.p8
+*.p12
+*.key
+*.cer
+*.mobileprovision
+*.provisionprofile
+*.token
+secrets*
+
+# Ferramentas locais
+.claude/

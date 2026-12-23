@@ -1,0 +1,11 @@
+// Não edite aqui: copie Local.example.xcconfig para Local.xcconfig, que fica fora do git.
+DEVELOPMENT_TEAM =
+BUNDLE_PREFIX = com.example
+APP_ID = $(BUNDLE_PREFIX).glancelane
+
+APP_GROUP = group.$(APP_ID)
+// No macOS o App Group leva o Team ID na frente.
+APP_GROUP[sdk=macosx*] = $(DEVELOPMENT_TEAM).$(APP_ID)
+KEYCHAIN_GROUP = $(AppIdentifierPrefix)$(APP_ID).shared
+
+#include? "Local.xcconfig"
