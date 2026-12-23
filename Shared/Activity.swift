@@ -9,6 +9,14 @@ struct ActivityAlert: Equatable {
     let body: String
     let webURL: URL
     var mrKey: String?
+    /// Total de comentários no momento do aviso, para o MR não continuar marcado como novo depois de aberto.
+    var notesCount = 0
+}
+
+/// Resultado de uma consulta. Incompleto quer dizer que o mesmo período precisa ser lido de novo.
+struct ActivityResult {
+    var alerts: [ActivityAlert] = []
+    var isComplete = true
 }
 
 /// Issue ou MR que mudou desde a última consulta.
@@ -38,10 +46,11 @@ struct ActivityNote: Decodable {
 enum Activity {
     enum Kind { case issue, mergeRequest }
 
-    /// Comentários de outras pessoas e, nas issues, a atribuição à conta. O que a própria conta fez não gera aviso.
+    /// Comentários de outras pessoas e, nas issues, a atribuição à conta.
+    /// `mine` são os usuários cadastrados no mesmo servidor: o que eles fazem não gera aviso.
     static func alerts(kind: Kind, item: ActivityItem, notes: [ActivityNote],
-                       account: Account, since: Date) -> [ActivityAlert] {
-        func isMe(_ user: ActivityItem.User) -> Bool { same(user.username, account.username) }
+                       account: Account, mine: [String], since: Date) -> [ActivityAlert] {
+        func isMe(_ user: ActivityItem.User) -> Bool { mine.contains { same($0, user.username) } }
         let reference = item.references?.full ?? (kind == .issue ? "#\(item.iid)" : "!\(item.iid)")
         let mrKey = kind == .mergeRequest ? "\(account.id.uuidString)/\(reference)" : nil
 
@@ -51,17 +60,22 @@ enum Activity {
                 id: "note-\(account.host)-\(note.id)", date: date,
                 title: "\(note.author.name) comentou em \(kind == .issue ? "uma issue" : "um MR")",
                 subtitle: "\(reference) · \(item.title)", body: excerpt(note.body),
-                webURL: URL(string: "\(item.webUrl.absoluteString)#note_\(note.id)") ?? item.webUrl, mrKey: mrKey)
+                webURL: URL(string: "\(item.webUrl.absoluteString)#note_\(note.id)") ?? item.webUrl,
+                mrKey: mrKey, notesCount: item.userNotesCount ?? 0)
         }
 
-        if kind == .issue, (item.assignees ?? []).contains(where: isMe),
+        if kind == .issue, isAssigned(item, to: account),
            let (id, author, date) = assignment(item, notes, account), !isMe(author), date > since {
             alerts.append(ActivityAlert(
-                id: "assigned-\(account.host)-\(id)", date: date,
+                id: "assigned-\(account.host)-\(account.username)-\(id)", date: date,
                 title: "\(author.name) atribuiu uma issue a @\(account.username)",
                 subtitle: reference, body: item.title, webURL: item.webUrl))
         }
         return alerts.sorted { $0.date < $1.date }
+    }
+
+    static func isAssigned(_ item: ActivityItem, to account: Account) -> Bool {
+        (item.assignees ?? []).contains { same($0.username, account.username) }
     }
 
     /// Quem atribuiu e quando. Sem registro no histórico, a issue já nasceu atribuída.
@@ -100,7 +114,7 @@ enum Activity {
     }
 }
 
-/// O que já foi verificado em uma conta. Nada anterior a `start` gera aviso.
+/// O que já foi verificado em uma conta, na hora do servidor. Nada anterior a `start` gera aviso.
 struct ActivityState: Codable, Equatable {
     let start: Date
     var checked: Date
@@ -111,12 +125,12 @@ struct ActivityState: Codable, Equatable {
         checked = start
     }
 
-    /// Volta 5 minutos para tolerar diferença de relógio com o servidor e, depois de muito tempo parado, só 24 horas.
+    /// Volta 5 minutos, porque o GitLab pode demorar a listar o que acabou de mudar, e, depois de muito tempo parado, só 24 horas.
     func since(now: Date) -> Date {
         max(start, checked.addingTimeInterval(-5 * 60), now.addingTimeInterval(-24 * 60 * 60))
     }
 
     func isNew(_ alert: ActivityAlert) -> Bool { !delivered.contains(alert.id) }
 
-    mutating func record(_ alert: ActivityAlert) { delivered = (delivered + [alert.id]).suffix(500) }
+    mutating func record(_ alert: ActivityAlert) { delivered = (delivered + [alert.id]).suffix(1000) }
 }

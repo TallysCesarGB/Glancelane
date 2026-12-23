@@ -251,12 +251,20 @@ struct GitLabClient {
 
     // MARK: Avisos
 
+    /// Hora do servidor, porque o relógio do aparelho pode estar errado.
+    func serverTime() async throws -> Date {
+        let (_, response) = try await send(URLRequest(url: restURL("user", [:])))
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "EEE, dd MMM yyyy HH:mm:ss zzz"
+        return response.value(forHTTPHeaderField: "Date").flatMap(formatter.date) ?? .now
+    }
+
     /// Novidades nas issues e MRs em que a conta é autora, responsável ou revisora.
-    func activity(account: Account, since: Date) async throws -> [ActivityAlert] {
-        let after = ["updated_after": ISO8601DateFormatter().string(from: since),
-                     "order_by": "updated_at", "sort": "desc", "per_page": "100"]
+    func activity(account: Account, mine: [String], since: Date) async throws -> ActivityResult {
+        let after = ["updated_after": ISO8601DateFormatter().string(from: since), "order_by": "updated_at"]
         @Sendable func list(_ path: String, _ extra: [String: String]) async throws -> [ActivityItem] {
-            try await get(path, after.merging(extra) { $1 })
+            try await getAll(path, after.merging(extra) { $1 }, maxPages: 3)
         }
         async let assignedIssues = list("issues", ["scope": "assigned_to_me"])
         async let ownIssues = list("issues", ["scope": "created_by_me"])
@@ -267,28 +275,50 @@ struct GitLabClient {
         let issues = try await assignedIssues + ownIssues
         let mrs = try await assignedMRs + ownMRs + reviews
         var seen = Set<URL>()
-        let items = (issues.map { (Activity.Kind.issue, $0) } + mrs.map { (.mergeRequest, $0) })
+        var pending = (issues.map { (Activity.Kind.issue, $0) } + mrs.map { (.mergeRequest, $0) })
             .filter { seen.insert($0.1.webUrl).inserted }
+            // Sem comentários, só interessa a issue que pode ter sido atribuída.
+            .filter { $0.1.userNotesCount != 0 || ($0.0 == .issue && Activity.isAssigned($0.1, to: account)) }[...]
 
-        return try await withThrowingTaskGroup(of: [ActivityAlert].self) { group in
-            for (kind, item) in items {
+        return await withTaskGroup(of: [ActivityAlert]?.self) { group in
+            func startNext() {
+                guard let (kind, item) = pending.popFirst() else { return }
                 group.addTask {
-                    let notes = try await notes(kind, item)
-                    return Activity.alerts(kind: kind, item: item, notes: notes, account: account, since: since)
+                    guard let notes = try? await notes(kind, item, since: since) else { return nil }
+                    return Activity.alerts(kind: kind, item: item, notes: notes,
+                                           account: account, mine: mine, since: since)
                 }
             }
-            return try await group.reduce(into: []) { $0 += $1 }.sorted { $0.date < $1.date }
+            // Poucas consultas por vez, para não esbarrar no limite do GitLab.
+            for _ in 0..<4 { startNext() }
+            var result = ActivityResult()
+            for await alerts in group {
+                // Uma falha não descarta os avisos dos outros itens.
+                if let alerts { result.alerts += alerts } else { result.isComplete = false }
+                startNext()
+            }
+            result.alerts.sort { $0.date < $1.date }
+            return result
         }
     }
 
-    private func notes(_ kind: Activity.Kind, _ item: ActivityItem) async throws -> [ActivityNote] {
+    /// Lê do mais novo para o mais antigo e para quando sai do período.
+    private func notes(_ kind: Activity.Kind, _ item: ActivityItem, since: Date) async throws -> [ActivityNote] {
         let path = "projects/\(item.projectId)/\(kind == .issue ? "issues" : "merge_requests")/\(item.iid)/notes"
+        var notes: [ActivityNote] = []
         do {
-            return try await get(path, ["order_by": "created_at", "sort": "desc", "per_page": "50"])
+            for page in 1...5 {
+                let batch: [ActivityNote] = try await get(path, [
+                    "order_by": "created_at", "sort": "desc", "per_page": "100", "page": "\(page)"
+                ])
+                notes += batch
+                guard batch.count == 100, let oldest = batch.last.flatMap({ Activity.date($0.createdAt) }),
+                      oldest > since else { break }
+            }
         } catch GitLabError.forbidden, GitLabError.http(404) {
-            // Um item sem acesso não pode impedir os avisos dos outros.
-            return []
+            // Sem acesso a este item: não adianta tentar de novo.
         }
+        return notes
     }
 
     // MARK: HTTP

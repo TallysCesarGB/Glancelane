@@ -13,17 +13,36 @@ final class ActivityClientTests: XCTestCase {
     }
 
     func testCollectsEveryScopeWithoutRepeating() async throws {
-        let alerts = try await client().activity(account: account, since: since)
-        // A issue 1 aparece como minha e como atribuída; o MR 6 responde 403 e não derruba os outros.
+        let result = try await client().activity(account: account, mine: ["ana"], since: since)
+        let alerts = result.alerts
+        // A issue 1 aparece como minha e como atribuída; o MR 6 responde 403 e não vale tentar de novo.
+        XCTAssertTrue(result.isComplete)
         XCTAssertEqual(alerts.map(\.id).sorted(),
-                       ["assigned-gitlab.com-10", "note-gitlab.com-21", "note-gitlab.com-51"])
+                       ["assigned-gitlab.com-ana-10", "note-gitlab.com-21", "note-gitlab.com-51"])
         XCTAssertEqual(alerts.first { $0.id.hasSuffix("51") }?.mrKey, "\(account.id.uuidString)/g/app!5")
         XCTAssertEqual(alerts.first { $0.id.hasSuffix("21") }?.body, "veja isto")
     }
 
+    func testOneFailureKeepsTheOtherAlertsAndAsksForRetry() async throws {
+        let result = try await client(token: "ok-with-500").activity(account: account, mine: ["ana"], since: since)
+        XCTAssertFalse(result.isComplete)
+        XCTAssertEqual(result.alerts.map(\.id).sorted(), ["assigned-gitlab.com-ana-10", "note-gitlab.com-21"])
+    }
+
+    func testReadsNotesUntilTheStartOfThePeriod() async throws {
+        let result = try await client(token: "ok-many").activity(account: account, mine: ["ana"], since: since)
+        XCTAssertTrue(result.alerts.contains { $0.id == "assigned-gitlab.com-ana-10" })
+        XCTAssertEqual(result.alerts.filter { $0.title.contains("issue") && $0.id.hasPrefix("note") }.count, 101)
+    }
+
+    func testServerTimeComesFromTheResponse() async throws {
+        let time = try await client().serverTime()
+        XCTAssertEqual(time, Activity.date("2026-01-10T12:45:00Z"))
+    }
+
     func testInvalidTokenFails() async {
         do {
-            _ = try await client(token: "expired").activity(account: account, since: since)
+            _ = try await client(token: "expired").activity(account: account, mine: ["ana"], since: since)
             XCTFail("deveria falhar")
         } catch GitLabError.unauthorized {
         } catch { XCTFail("\(error)") }
@@ -37,14 +56,16 @@ private final class FakeGitLab: URLProtocol {
 
     override func startLoading() {
         let (status, body) = answer()
-        let response = HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!
+        let response = HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil,
+                                       headerFields: ["Date": "Sat, 10 Jan 2026 12:45:00 GMT"])!
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: Data(body.utf8))
         client?.urlProtocolDidFinishLoading(self)
     }
 
     private func answer() -> (Int, String) {
-        guard request.value(forHTTPHeaderField: "Authorization") == "Bearer ok" else { return (401, "{}") }
+        let token = request.value(forHTTPHeaderField: "Authorization") ?? ""
+        guard token.hasPrefix("Bearer ok") else { return (401, "{}") }
         let parts = URLComponents(url: request.url!, resolvingAgainstBaseURL: false)!
         let query = Dictionary(uniqueKeysWithValues: (parts.queryItems ?? []).map { ($0.name, $0.value ?? "") })
         let path = parts.path.replacingOccurrences(of: "/api/v4/", with: "")
@@ -59,6 +80,12 @@ private final class FakeGitLab: URLProtocol {
             return (200, "[\(item(5, "merge_requests", "!"))]")
         case ("merge_requests", "created_by_me"): return (200, "[\(item(6, "merge_requests", "!"))]")
         case ("merge_requests", "assigned_to_me"): return (200, "[]")
+        case ("user", _): return (200, "{}")
+        case ("projects/3/merge_requests/5/notes", _) where token.hasSuffix("500"): return (500, "{}")
+        case ("projects/3/issues/1/notes", _) where token.hasSuffix("many"):
+            // Cem comentários novos escondem a atribuição na segunda página.
+            if query["page"] == "2" { return (200, "[\(note(10, "assigned to @ana", "bia", system: true))]") }
+            return (200, "[\((100..<200).map { note($0, "Oi", "bia") }.joined(separator: ","))]")
         case ("projects/3/issues/1/notes", _): return (200, "[\(note(10, "assigned to @ana", "bia", system: true))]")
         case ("projects/3/issues/2/notes", _):
             return (200, "[\(note(21, #"veja\n\nisto"#, "bia")),\(note(22, "eu", "ana"))]")

@@ -15,6 +15,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
 
     private let center = UNUserNotificationCenter.current()
     private var running: Task<Void, Never>?
+    private var repeats = false
     #if os(macOS)
     /// Sem isto, o macOS atrasa as consultas quando a janela fica escondida.
     private var activity: NSObjectProtocol?
@@ -36,23 +37,30 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
     func setEnabled(_ enabled: Bool) async {
         // Ao religar, conta a partir de agora em vez de despejar o que passou.
         for account in Store.accounts { Store.resetActivity(account) }
-        if enabled { await check() }
+        if enabled { await check(again: true) }
     }
 
     func isBlocked() async -> Bool { await center.notificationSettings().authorizationStatus == .denied }
 
     /// Quem chama durante uma consulta espera por ela, para o iOS não suspender o app no meio.
-    func check() async {
+    /// `again` repete a consulta em andamento, que pode ter começado antes de uma conta nova.
+    func check(again: Bool = false) async {
+        if running != nil, again { repeats = true }
         let task = running ?? Task {
-            await run()
+            repeat {
+                repeats = false
+                await run()
+            } while repeats && !Task.isCancelled
             running = nil
         }
         running = task
         await withTaskCancellationHandler { await task.value } onCancel: { task.cancel() }
     }
 
+    /// Os dados de exemplo servem para gravar a tela, então nada real pode aparecer.
+    private var isActive: Bool { isEnabled && !Store.isDemo }
+
     private func run() async {
-        let isActive = isEnabled && !Store.isDemo
         #if os(macOS)
         if isActive, activity == nil {
             activity = ProcessInfo.processInfo.beginActivity(options: .userInitiatedAllowingIdleSystemSleep,
@@ -63,26 +71,39 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         }
         #endif
         guard isActive, (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return }
-        for account in Store.accounts { await check(account) }
+        // Duas contas podem acompanhar o mesmo comentário; ele só avisa uma vez.
+        var sent = Set<String>()
+        for account in Store.accounts { await check(account, sent: &sent) }
     }
 
-    private func check(_ account: Account) async {
-        let now = Date()
-        var state = Store.activity(account) ?? ActivityState(start: now)
+    private func check(_ account: Account, sent: inout Set<String>) async {
+        // A conta pode sair, ou os avisos serem desligados, enquanto o GitLab responde.
+        func isCurrent() -> Bool { isActive && Store.accounts.contains(account) }
         do {
-            let alerts = try await Store.client(for: account).activity(account: account, since: state.since(now: now))
-            // A conta pode ter saído, ou os avisos desligados, enquanto o GitLab respondia.
-            guard isEnabled, Store.accounts.contains(account) else { return }
-            for alert in alerts where state.isNew(alert) {
-                try await center.add(request(alert))
+            let client = try Store.client(for: account)
+            let now = try await client.serverTime()
+            var state = Store.activity(account) ?? ActivityState(start: now)
+            let mine = Store.accounts.filter { $0.host == account.host }.map(\.username)
+            let result = try? await client.activity(account: account, mine: mine, since: state.since(now: now))
+            var isComplete = result?.isComplete ?? false
+            for alert in result?.alerts ?? [] where state.isNew(alert) {
+                guard isCurrent() else { return }
+                if !sent.contains(alert.id) {
+                    guard (try? await center.add(request(alert))) != nil else {
+                        isComplete = false
+                        continue
+                    }
+                    sent.insert(alert.id)
+                }
                 state.record(alert)
+                Store.setActivity(state, account)
             }
-            state.checked = now
+            // Se algo falhou, o mesmo período é lido de novo e só o que faltou gera aviso.
+            if isComplete { state.checked = now }
+            if isCurrent() { Store.setActivity(state, account) }
         } catch {
-            // Mantém `checked` para tentar o mesmo período na próxima vez.
+            // Sem rede ou token inválido: a tela do app já mostra o erro.
         }
-        guard isEnabled, Store.accounts.contains(account) else { return }
-        Store.setActivity(state, account)
     }
 
     private func request(_ alert: ActivityAlert) -> UNNotificationRequest {
@@ -93,6 +114,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         content.sound = .default
         content.threadIdentifier = alert.webURL.path()
         content.userInfo = ["link": DeepLink(alert.webURL, mrKey: alert.mrKey).url.absoluteString]
+        if let key = alert.mrKey { content.userInfo.merge(["mr": key, "notes": alert.notesCount]) { $1 } }
         return UNNotificationRequest(identifier: alert.id, content: content, trigger: nil)
     }
 
@@ -109,21 +131,36 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
 
     // MARK: UNUserNotificationCenterDelegate
 
-    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter,
-                                            willPresent notification: UNNotification) async
-        -> UNNotificationPresentationOptions { [.banner, .list, .sound] }
+    // As versões `async` devolvem a resposta fora da thread principal, e o UIKit não aceita.
+    nonisolated func userNotificationCenter(
+        _ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+    ) {
+        completionHandler([.banner, .list, .sound])
+    }
 
-    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter,
-                                            didReceive response: UNNotificationResponse) async {
-        guard let text = response.notification.request.content.userInfo["link"] as? String,
-              let link = URL(string: text) else { return }
-        await MainActor.run {
-            guard let page = DeckService.resolve(link) else { return }
-            #if os(iOS)
-            UIApplication.shared.open(page)
-            #else
-            NSWorkspace.shared.open(page)
-            #endif
+    nonisolated func userNotificationCenter(
+        _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping () -> Void
+    ) {
+        let info = response.notification.request.content.userInfo
+        DispatchQueue.main.async {
+            Self.open(info)
+            completionHandler()
         }
+    }
+
+    private static func open(_ info: [AnyHashable: Any]) {
+        guard let link = (info["link"] as? String).flatMap(URL.init(string:)),
+              let page = DeckService.resolve(link) else { return }
+        // O cache pode ser mais antigo que o comentário que acabou de ser aberto.
+        if let key = info["mr"] as? String, let notes = info["notes"] as? Int {
+            Store.seenNotes[key] = max(notes, Store.seenNotes[key] ?? 0)
+        }
+        #if os(iOS)
+        UIApplication.shared.open(page)
+        #else
+        NSWorkspace.shared.open(page)
+        #endif
     }
 }

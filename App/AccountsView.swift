@@ -125,6 +125,6 @@ struct AccountsView: View {
         accounts = Store.accounts
         NotificationCenter.default.post(name: .deckChanged, object: nil)
         WidgetCenter.shared.reloadAllTimelines()
-        Task { await Notifier.shared.check() }
+        Task { await Notifier.shared.check(again: true) }
     }
 }

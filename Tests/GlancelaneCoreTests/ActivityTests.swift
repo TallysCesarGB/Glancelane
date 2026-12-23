@@ -30,8 +30,8 @@ final class ActivityTests: XCTestCase {
     }
 
     private func alerts(_ item: ActivityItem, _ notes: [ActivityNote] = [],
-                        kind: Activity.Kind = .issue) -> [ActivityAlert] {
-        Activity.alerts(kind: kind, item: item, notes: notes, account: account, since: since)
+                        kind: Activity.Kind = .issue, mine: [String] = ["ana.dev", "ana-work"]) -> [ActivityAlert] {
+        Activity.alerts(kind: kind, item: item, notes: notes, account: account, mine: mine, since: since)
     }
 
     // MARK: Comentários
@@ -40,6 +40,7 @@ final class ActivityTests: XCTestCase {
         let result = alerts(try item(), [
             try note(1, "Pode revisar?"),
             try note(2, "Meu próprio comentário", by: "Ana.Dev"),
+            try note(6, "Pela minha outra conta", by: "ana-work"),
             try note(3, "added ~123 label", system: true),
             try note(4, "Antigo", at: "2026-01-10T11:59:59Z")
         ])
@@ -67,7 +68,7 @@ final class ActivityTests: XCTestCase {
 
     func testAssignmentAlertsOnceWithWhoAssigned() throws {
         let result = alerts(try item(assignee: "ana.dev"), [try note(5, "assigned to @ana.dev", system: true)])
-        XCTAssertEqual(result.map(\.id), ["assigned-gitlab.com-5"])
+        XCTAssertEqual(result.map(\.id), ["assigned-gitlab.com-ana.dev-5"])
         XCTAssertEqual(result[0].title, "Bia atribuiu uma issue a @ana.dev")
         XCTAssertEqual(result[0].body, "Corrigir login")
     }
