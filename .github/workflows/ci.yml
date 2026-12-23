@@ -1,0 +1,17 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+      - name: macOS
+        run: xcodebuild -project Glancelane.xcodeproj -scheme Glancelane -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO build
+      - name: iOS e watchOS
+        run: xcodebuild -project Glancelane.xcodeproj -scheme Glancelane -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
