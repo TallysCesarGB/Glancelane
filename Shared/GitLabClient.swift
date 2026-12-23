@@ -272,17 +272,21 @@ struct GitLabClient {
         async let ownMRs = list("merge_requests", ["scope": "created_by_me"])
         async let reviews = list("merge_requests", ["scope": "all", "reviewer_username": account.username])
 
-        let issues = try await assignedIssues + ownIssues
-        let mrs = try await assignedMRs + ownMRs + reviews
+        let issues: [ActivityItem] = try await assignedIssues + ownIssues
+        let mrs: [ActivityItem] = try await assignedMRs + ownMRs + reviews
         var seen = Set<URL>()
-        var pending = (issues.map { (Activity.Kind.issue, $0) } + mrs.map { (.mergeRequest, $0) })
-            .filter { seen.insert($0.1.webUrl).inserted }
+        var pending: [(kind: Activity.Kind, item: ActivityItem)] = []
+        for item in issues where seen.insert(item.webUrl).inserted {
             // Sem comentários, só interessa a issue que pode ter sido atribuída.
-            .filter { $0.1.userNotesCount != 0 || ($0.0 == .issue && Activity.isAssigned($0.1, to: account)) }[...]
+            if item.userNotesCount != 0 || Activity.isAssigned(item, to: account) { pending.append((.issue, item)) }
+        }
+        for item in mrs where seen.insert(item.webUrl).inserted && item.userNotesCount != 0 {
+            pending.append((.mergeRequest, item))
+        }
 
         return await withTaskGroup(of: [ActivityAlert]?.self) { group in
             func startNext() {
-                guard let (kind, item) = pending.popFirst() else { return }
+                guard let (kind, item) = pending.popLast() else { return }
                 group.addTask {
                     guard let notes = try? await notes(kind, item, since: since) else { return nil }
                     return Activity.alerts(kind: kind, item: item, notes: notes,
