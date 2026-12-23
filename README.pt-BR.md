@@ -16,6 +16,7 @@
 - **Board de issues** com as baias do próprio projeto. Arraste os cards no app ou mova-os com um toque no widget.
 - **Merge requests** agrupados como na página do GitLab. Vermelho indica mudanças pedidas e laranja indica comentário de quem revisou.
 - **Filtros** por responsável, autor, label e milestone, além de busca por texto no app.
+- **Notificações** quando alguém comenta nas suas issues e nos seus merge requests ou atribui uma issue a uma das suas contas.
 - **Painel na mesa** do Mac: parecido com um widget, mas aceita arrastar e rolar.
 - **Qualquer GitLab com HTTPS**: gitlab.com ou servidor próprio, com várias contas ao mesmo tempo.
 
@@ -40,6 +41,7 @@ Todas as imagens usam os dados de exemplo que vêm no app.
 | **SwiftUI** | As mesmas telas no app, nos widgets e no painel da mesa |
 | **WidgetKit** | Widgets da Tela de Início e da mesa em todos os tamanhos |
 | **App Intents** | Botões que agem dentro do widget e opções de cada widget |
+| **UserNotifications e BackgroundTasks** | Avisos e consultas em segundo plano no iPhone e no iPad |
 | **Swift Concurrency** | Rede e atualização com `async`/`await` |
 | **AppKit e UIKit** | O painel da mesa e o gesto de segurar e arrastar |
 | **WatchConnectivity** | Envio das contas do iPhone para o Watch |
@@ -74,6 +76,8 @@ O token fica no Keychain e só é enviado ao servidor daquela conta.
 
 - A Apple só permite botões e chaves dentro de widgets, por isso arrastar e rolar funcionam no app e no painel do Mac.
 - Para trocar de tela deslizando no iPhone ou iPad, adicione três widgets do mesmo tamanho, escolha uma **Tela** diferente em cada um em **Editar Widget** e empilhe-os.
+- As notificações valem para issues e merge requests em que você é autor ou responsável, e para os merge requests que você revisa. Seus próprios comentários não geram aviso. Para desligar, abra **Contas**.
+- Não há servidor de push: o app consulta o GitLab a cada 2 minutos enquanto está aberto. No Mac, ele continua com a janela fechada, até você encerrá-lo. No iPhone e no iPad, o sistema decide quando consultar em segundo plano, então o aviso pode demorar.
 - Para mostrar o painel do Mac, ligue **Mostrar na mesa** no app. Arraste pelo título ou pelas bordas para movê-lo; o botão direito muda o tamanho ou remove.
 - Os widgets pedem dados novos a cada 30 minutos, mas o sistema decide a hora. O botão de atualizar busca na hora.
 - O board exibido é o primeiro com listas no projeto ou no grupo acima dele, e só listas de labels aparecem.
@@ -83,7 +87,7 @@ O token fica no Keychain e só é enviado ao servidor daquela conta.
 ## Desenvolvimento
 
 ```sh
-swift test          # regras do board, dos filtros, dos MRs e dos links
+swift test          # regras do board, dos filtros, dos MRs, dos links e dos avisos
 xcodegen generate   # só depois de criar arquivos ou mudar project.yml
 ```
 
