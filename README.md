@@ -18,6 +18,7 @@
 - **Filters** by assignee, author, label and milestone, plus text search in the app.
 - **Notifications** when someone comments on your issues and merge requests, or assigns an issue to one of your accounts.
 - **Desktop panel** on the Mac: a widget-like panel that accepts dragging and scrolling.
+- **Apple Watch** app with projects, board and merge requests. Turn the Digital Crown to switch screens and tap an issue to move it. Complications count the merge requests that need you.
 - **Any GitLab over HTTPS**: gitlab.com or self-managed, several accounts at once.
 
 The interface is currently in Brazilian Portuguese.
@@ -68,6 +69,14 @@ You need Xcode 16 or later, and iOS/iPadOS 17, macOS 14 or watchOS 10 or later.
 
 Without an account, everything runs on sample data.
 
+### Installing on Apple Watch
+
+1. Turn on **Developer Mode** on the watch, in **Settings > Privacy & Security**.
+2. In Xcode, run the **GlancelaneWatch** scheme on your watch. Keep the watch unlocked and close to the Mac: the first time, Xcode copies support files, which can take several minutes.
+3. Open Glancelane on the iPhone, then tap **Buscar contas do iPhone** (Get accounts from iPhone) on the watch.
+
+With a free Apple account, the iPhone's Watch app can't install it, so use Xcode as above. Apps signed with a free account also expire after 7 days.
+
 ### Connecting GitLab
 
 In **Contas** (Accounts), enter the server and a personal access token. The link on that screen opens GitLab's token page with the `api` scope selected, which is required to move issues.
@@ -84,7 +93,7 @@ The token is stored in the Keychain and sent only to that account's server.
 - Widgets ask for new data every 30 minutes, but the system decides when. The refresh button fetches right away.
 - The board shown is the first one with lists in the project or its parent group, and only label lists appear.
 - Large projects load up to 200 open issues, up to 200 more of yours, and the 20 most recently closed.
-- The Apple Watch app builds, but hasn't been tested on a physical watch yet.
+- The Apple Watch app works on a physical watch, tested on an Apple Watch SE with watchOS 26.
 
 ## Development
 

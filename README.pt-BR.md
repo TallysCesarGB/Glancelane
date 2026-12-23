@@ -18,6 +18,7 @@
 - **Filtros** por responsável, autor, label e milestone, além de busca por texto no app.
 - **Notificações** quando alguém comenta nas suas issues e nos seus merge requests ou atribui uma issue a uma das suas contas.
 - **Painel na mesa** do Mac: parecido com um widget, mas aceita arrastar e rolar.
+- **App para Apple Watch** com projetos, board e merge requests. Gire a Digital Crown para trocar de tela e toque em uma issue para movê-la. As complicações contam os merge requests que precisam de você.
 - **Qualquer GitLab com HTTPS**: gitlab.com ou servidor próprio, com várias contas ao mesmo tempo.
 
 ## Telas
@@ -66,6 +67,14 @@ Não há dependências de terceiros.
 
 Sem conta cadastrada, tudo funciona com dados de exemplo.
 
+### Instalar no Apple Watch
+
+1. No relógio, ligue o **Modo de Desenvolvedor** em **Ajustes > Privacidade e Segurança**.
+2. No Xcode, rode o esquema **GlancelaneWatch** no seu relógio. Mantenha-o desbloqueado e perto do Mac: na primeira vez, o Xcode copia arquivos de suporte, o que pode levar vários minutos.
+3. Abra o Glancelane no iPhone e toque em **Buscar contas do iPhone** no relógio.
+
+Com uma conta gratuita da Apple, o app Watch do iPhone não consegue instalá-lo; use o Xcode, como acima. Apps assinados com conta gratuita também vencem em 7 dias.
+
 ### Conectar o GitLab
 
 Em **Contas**, informe o servidor e um token de acesso pessoal. O link da tela abre a página de tokens do GitLab com o escopo `api` marcado, necessário para mover issues.
@@ -82,7 +91,7 @@ O token fica no Keychain e só é enviado ao servidor daquela conta.
 - Os widgets pedem dados novos a cada 30 minutos, mas o sistema decide a hora. O botão de atualizar busca na hora.
 - O board exibido é o primeiro com listas no projeto ou no grupo acima dele, e só listas de labels aparecem.
 - Em projetos grandes, são lidas até 200 issues abertas, mais até 200 das suas, e as 20 fechadas mais recentes.
-- O app do Apple Watch compila, mas ainda não foi testado em um relógio de verdade.
+- O app do Apple Watch funciona em um relógio de verdade, testado em um Apple Watch SE com watchOS 26.
 
 ## Desenvolvimento
 
